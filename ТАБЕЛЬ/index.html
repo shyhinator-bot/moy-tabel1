@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101b34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="Мой табель — смены, баланс часов, дополнительные смены, банк отгулов и учёт обеденного времени.">
+<title>Мой табель — смены и часы</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101b34'/%3E%3Crect x='13' y='15' width='38' height='37' rx='7' fill='%23fff'/%3E%3Cpath d='M13 26h38' stroke='%233b6df6' stroke-width='8'/%3E%3Cpath d='M23 12v8m18-8v8' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M24 39l6 5 11-12' fill='none' stroke='%2322a879' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+:root { --bg:#f4f6fc; --ink:#18243a; --mute:#718097; --line:#e7ebf4; --brand:#3564ee; --brand2:#eaf0ff; --green:#10835f; --greenbg:#e3f7ef; --red:#c04e53; --redbg:#fcecee; --amber:#a6750c; --amberbg:#fff4db; --white:#fff; --shadow:0 15px 42px rgba(30,52,100,.07); font-family: ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif; color:var(--ink); }
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:var(--bg);min-height:100vh}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:not-allowed}a{color:var(--brand)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #99b5ff;outline-offset:2px}
+.app{max-width:1080px;margin:0 auto;padding:0 22px 85px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:28px 0 23px}.brand{display:flex;align-items:center;gap:12px}.brand-icon{height:46px;width:46px;border-radius:15px;background:#111d39;color:#fff;display:grid;place-items:center;box-shadow:0 10px 20px rgba(20,41,94,.12)}.brand h1{font-size:23px;letter-spacing:-.7px;margin:0;font-weight:800}.brand p{margin:3px 0 0;font-size:12px;color:var(--mute)}.pill{border-radius:100px;padding:7px 11px;background:#e8f0ff;color:#315ac6;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px}.pill i,.legend-dot{width:7px;height:7px;background:#3c6bf7;border-radius:50%;display:inline-block}
+.topnav{display:flex;gap:7px;background:#e9edf6;border-radius:15px;padding:5px;max-width:max-content;margin-bottom:22px}.navbtn{border:0;border-radius:11px;background:transparent;font-weight:700;color:#66778f;padding:11px 18px}.navbtn.active{background:white;color:#1b2e59;box-shadow:0 2px 7px rgba(39,60,106,.07)}.view{display:none}.view.active{display:block}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:20px}.card{background:var(--white);border:1px solid #edf0f6;border-radius:21px;padding:21px;box-shadow:var(--shadow);min-width:0}.card+.card{margin-top:17px}.eyebrow{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:#78869d;font-weight:750}.sectiontitle{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:15px}.sectiontitle h2{font-size:17px;letter-spacing:-.4px;margin:0}.muted{color:var(--mute)}.small{font-size:12px}.main-number{font-size:47px;letter-spacing:-2px;line-height:1.13;font-weight:800;margin:12px 0 5px;font-variant-numeric:tabular-nums}.main-number.positive{color:var(--green)}.main-number.negative{color:var(--red)}.main-number.zero{color:#192a51}.summary-top{background:linear-gradient(135deg,#132341,#192d57);color:white;border:0;padding:24px;position:relative;overflow:hidden}.summary-top:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.08);width:220px;height:220px;border-radius:50%;right:-92px;top:-110px;pointer-events:none}.summary-top .eyebrow{color:#a8bcf2}.summary-top .main-number{color:white}.summary-top .muted{color:#c2cfea}.balance-hint{display:inline-block;margin-top:16px;border:1px solid #486182;color:#dbe4ff;font-size:11px;border-radius:50px;padding:7px 10px}.summary-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:15px}.extra-summary{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;background:#f1f0ff;border:1px solid #e2e0fa;padding:14px 17px;border-radius:16px}.extra-summary .caption{font-size:12px;font-weight:750;color:#655b9e}.extra-summary small{display:block;color:#887db4;font-size:11px;margin-top:4px}.extra-summary strong{font-size:25px;font-weight:800;color:#6552a9;white-space:nowrap;font-variant-numeric:tabular-nums}.metric{padding:15px 14px;background:#fff;border:1px solid #ecf0f6;border-radius:17px}.metric b{display:block;font-size:21px;letter-spacing:-.6px;margin-top:7px;white-space:nowrap;font-variant-numeric:tabular-nums}.metric span{font-size:12px;color:#72829a}.info-line{display:flex;gap:8px;align-items:flex-start;color:#73819a;font-size:12px;margin-top:14px;line-height:1.5}.info-line svg{flex-shrink:0}
+.calendar-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:9px}.month-name{font-size:19px;font-weight:800;letter-spacing:-.3px;min-width:0}.month-actions{display:flex;gap:6px}.icon-btn{background:#f2f5fa;color:#30446e;border:0;border-radius:11px;width:36px;height:36px;display:grid;place-items:center;font-size:19px}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}.cal-dayname{text-align:center;font-size:11px;font-weight:700;color:#91a0b5;margin:0 0 6px}.day{border:1px solid transparent;min-height:58px;border-radius:12px;background:#f6f8fc;text-align:left;padding:7px 5px;position:relative;display:flex;flex-direction:column;gap:5px;align-items:flex-start;justify-content:space-between;color:#31435c;transition:transform .13s,border-color .13s}.day:hover{transform:translateY(-1px)}.day.empty{background:transparent;pointer-events:none}.day.weekend{background:#f7f8fa;color:#a0a7b5}.day.holiday{background:#fff2e9;color:#a7723a}.day.recorded{background:#eaf3ff;color:#254786}.day.recorded.neg{background:#feeeee;color:#ae414c}.day.recorded.pos{background:#e3f7ef;color:#16815f}.day.exempt{background:#f0edff;color:#7664aa}.day.extra-work{background:#f0edff;color:#6851aa;box-shadow:inset 0 0 0 1px #d2c9fa}.day.today{box-shadow:inset 0 0 0 2px #718feb}.day.selected{outline:2px solid #315ee4;outline-offset:1px}.shift-tag{font-size:9px;letter-spacing:-.2px;opacity:.7;font-weight:700}.day .n{font-weight:750;font-size:12px}.day .sub{font-size:10px;font-weight:760;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.legend{display:flex;flex-wrap:wrap;gap:11px;margin-top:17px;color:#7c8aa1;font-size:11px}.legend>span{display:flex;align-items:center;gap:5px}.legend-dot{height:8px;width:8px}.legend-dot.negative{background:#d57374}.legend-dot.positive{background:#43b596}.legend-dot.holiday{background:#dfa978}.legend-dot.unknown{background:#ccd4df}.legend-dot.exempt{background:#a297da}.legend-dot.extra-work{background:#7d6bc5}
+.selected-card{display:flex;flex-direction:column;gap:14px}.date-head{display:flex;justify-content:space-between;align-items:flex-start;gap:9px}.date-head h3{font-size:21px;margin:3px 0 2px;letter-spacing:-.5px}.status{font-size:11px;padding:7px 9px;border-radius:9px;background:#eff2f8;color:#64748c;font-weight:750}.details-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.details-grid>div{background:#f7f9fd;border-radius:11px;padding:11px 8px}.details-grid label{display:block;font-size:11px;color:#8391a4}.details-grid strong{font-size:16px;display:block;margin-top:5px;font-variant-numeric:tabular-nums}.extra-text{color:#6654aa!important}.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;background:var(--brand);color:white;padding:13px 16px;border-radius:12px;font-weight:750;font-size:13px;min-height:44px}.btn.secondary{background:#edf2ff;color:#2a55c6}.btn.ghost{background:#f4f6fb;color:#314260}.btn.danger{background:#fcebec;color:#ab4549}.btn.full{width:100%}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.btnrow>*{flex:1}.list{display:flex;flex-direction:column;gap:8px}.recordline{display:flex;justify-content:space-between;align-items:center;background:#f7f9fd;padding:11px 12px;border-radius:11px;gap:7px}.recordline strong{font-size:12px}.recordline span{display:block;font-size:11px;color:#91a0b4;margin-top:3px}.recordline em{font-style:normal;font-weight:800;font-size:13px;white-space:nowrap}.positive{color:var(--green)}.negative{color:var(--red)}.zero{color:#6a7890}.empty-state{font-size:13px;color:#8391a4;line-height:1.6;padding:10px 2px}.notes{background:#f5f7fb;border-radius:11px;padding:12px 13px;font-size:12px;color:#687b96;line-height:1.55}
+.pageheader h2{font-size:26px;letter-spacing:-.7px;margin:2px 0 7px}.pageheader p{margin:0 0 21px;color:var(--mute);font-size:13px}.two-cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px;min-width:0}.field>label{font-size:12px;font-weight:750;color:#4c5e7b}.input,select,textarea{background:#fff;border:1px solid #dfe5f0;border-radius:11px;padding:11px 12px;min-height:44px;color:#263857;width:100%;font-size:14px}textarea{resize:vertical;min-height:85px}.formrow{display:grid;grid-template-columns:1fr 1fr;gap:11px}.formrow.three{grid-template-columns:repeat(3,minmax(0,1fr))}.readout{background:#ecf3ff;padding:13px;border-radius:13px;font-size:12px;color:#345491;line-height:1.6}.readout.error{background:#fcebec;color:#9a444b}.readout.success{background:#e6f6ed;color:#1d8260}.geoviz{height:200px;background:radial-gradient(circle at 50% 50%,#f8fbff 0%,#e9f1ff 100%);border:1px solid #dce6f9;border-radius:18px;display:grid;place-items:center;position:relative;overflow:hidden}.geoviz .ring{height:140px;width:140px;border:2px dashed #7c9bef;border-radius:50%;display:grid;place-items:center;background:#dae7ff80}.geoviz .building{background:#fff;padding:13px;border-radius:14px;box-shadow:0 6px 18px #3461af18;font-size:25px}.geoviz .rad-label{position:absolute;bottom:14px;color:#657eae;font-size:11px;font-weight:750}.geoviz .me{position:absolute;top:33px;right:calc(50% - 90px);width:12px;height:12px;border-radius:50%;background:#efb354;border:2px solid white;box-shadow:0 1px 8px #0002}.callout{background:#fff9ea;border:1px solid #f4e3bc;color:#85642f;padding:13px 14px;border-radius:12px;font-size:12px;line-height:1.55}.label-chip{padding:5px 8px;background:#eef1f7;border-radius:50px;font-size:11px;font-weight:700;color:#61718e}.switch-line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #edf0f6}.switch-line input[type=checkbox]{width:22px;height:22px;accent-color:#3564ee}.shift-preview{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}.shift-preview .shift-step{background:#f2f6ff;border:1px solid #e2e9fa;padding:10px 13px;border-radius:12px;flex:1;min-width:125px}.shift-step strong{display:block;font-size:15px;margin:4px 0}.shift-step span{font-size:11px;color:#697b99}.save-indicator{font-size:11px;color:#697b99;margin-top:10px;min-height:16px}.shift-settings{transition:opacity .2s}.shift-settings.disabled{opacity:.58}.setting-row{display:grid;grid-template-columns:1fr 105px;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid #eff2f6}.setting-row label{font-size:13px;color:#344565}.sectionsep{height:1px;background:#eef0f6;margin:19px 0}.footer{padding:28px 0;color:#97a3b5;font-size:11px;text-align:center;line-height:1.7}.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(100px);opacity:0;background:#182947;color:white;padding:13px 18px;border-radius:13px;box-shadow:0 12px 42px #17223b3d;z-index:100;transition:all .24s;max-width:90vw;font-size:13px;pointer-events:none}.toast.show{transform:translateX(-50%) translateY(0);opacity:1}.modalback{display:none;position:fixed;inset:0;background:#10203d88;z-index:20;align-items:flex-end;justify-content:center;padding:15px}.modalback.show{display:flex}.modal{background:white;width:100%;max-width:560px;max-height:min(90vh,860px);overflow:auto;border-radius:23px;padding:23px;box-shadow:0 25px 60px #162e5050}.modal .sectiontitle{position:sticky;top:-23px;padding:9px 0 12px;background:white;z-index:2}.modal .sectiontitle h2{font-size:21px}.modal .icon-btn{flex-shrink:0}.modal .field:first-of-type{margin-top:10px}.modal .help{color:#8b98aa;font-size:11px;line-height:1.5;margin:-4px 0 12px}.sessionrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;padding:9px 0;border-bottom:1px solid #edf0f6}.sessionrow .field{margin:0}.sessionrow button{background:#faeded;border:0;color:#aa4751;border-radius:10px;height:42px;width:42px}.previewbox{background:#f2f6ff;border-radius:13px;padding:13px;margin-top:10px}.previewbox>div{display:flex;justify-content:space-between;gap:12px;margin:5px 0;font-size:12px;color:#5a6c89}.previewbox b{font-size:13px;color:#243b6b}.mono{font-variant-numeric:tabular-nums}.mobile-nav{display:none}.notice-ribbon{background:#fdf1db;padding:10px 13px;border-radius:12px;color:#8d642a;font-size:12px;line-height:1.45;margin-bottom:18px}
+@media(max-width:780px){.summary-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr;gap:17px}.summary-metrics{gap:7px}.app{padding-left:15px;padding-right:15px}.two-cols{grid-template-columns:1fr}.masthead{padding:20px 0 18px}.topnav{width:100%;max-width:none}.navbtn{flex:1;padding:11px 8px;font-size:12px}.summary-top{padding:20px}.main-number{font-size:43px}}
+@media(max-width:480px){.card{padding:17px;border-radius:18px}.app{padding:0 12px 84px}.brand-icon{height:41px;width:41px;border-radius:12px}.brand h1{font-size:21px}.pill{font-size:10px;padding:7px}.calendar{gap:4px}.day{min-height:53px;border-radius:9px;padding:6px 3px}.day .n{font-size:12px}.day .sub{font-size:9px}.metric{padding:12px 9px}.metric b{font-size:18px}.metric span{font-size:10px}.modalback{padding:0}.modal{max-height:95dvh;border-radius:20px 20px 0 0;padding:18px 18px max(20px,env(safe-area-inset-bottom))}.modal .sectiontitle{top:-18px}.formrow.three{grid-template-columns:1fr 1fr}.btn{padding:12px}.btnrow{gap:5px}.mobile-nav{display:flex;position:fixed;z-index:10;bottom:0;left:0;right:0;padding:8px 10px max(9px,env(safe-area-inset-bottom));background:#ffffffed;box-shadow:0 -4px 30px #1d365016;backdrop-filter:blur(12px);justify-content:space-around}.mobile-nav button{background:transparent;border:0;color:#8c9aaf;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;font-weight:750;min-width:60px}.mobile-nav button.active{color:#315ee4}.mobile-nav svg{width:22px;height:22px}.topnav{display:none}.footer{padding-bottom:13px}}
+
+.comp-summary{background:#eaf8f1;border-color:#d4efe2}.comp-summary .caption{color:#15704e}.comp-summary small{color:#598e77}.comp-summary strong{color:#126f4c}
+.lunch-summary{background:#fff8e8;border-color:#f5e6bb}.lunch-summary .caption{color:#976d19}.lunch-summary small{color:#9a814d}.lunch-summary strong{color:#9a6a14}
+.legend-dot.comp-dot{background:#17805a}.checkbox-line{display:flex;gap:11px;align-items:flex-start;background:#f6f8fd;border-radius:11px;padding:12px;margin:9px 0;font-size:12px;color:#44536a;line-height:1.45}.checkbox-line input{width:19px;height:19px;flex:none;margin:0}.import-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:9px;background:#f5f7fb;border-radius:10px;font-size:12px}.import-row strong{display:block}.import-row small{color:#6a7994;display:block;margin-top:3px}
+
+/* v5 compact overview */
+.settings-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#eaf0ff;border:1px solid #dce7ff;padding:10px 14px;border-radius:14px;margin:-3px 0 15px;color:#3a568b;font-size:12px;font-weight:650}
+.settings-toolbar .btn{min-height:36px;padding:9px 13px;white-space:nowrap}
+@media(max-width:480px){.settings-toolbar{padding:9px 10px}.settings-toolbar span{font-size:11px}.settings-toolbar .btn{font-size:11px}}
+
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.compact-summary{padding:17px 18px!important}.compact-summary:after{display:none}
+.balance-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-top:12px}
+.balance-item{min-width:0;padding:11px 7px;border-radius:12px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.075)}
+.balance-item.primary{background:rgba(104,144,252,.18);border-color:rgba(162,193,255,.24)}
+.balance-item>span{display:block;font-size:10px;line-height:1.35;color:#c6d4f5;white-space:nowrap}
+.balance-item strong{display:block;color:#fff;font-size:clamp(16px,2vw,23px);line-height:1.2;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.balance-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:10px;color:#a9b9dc;font-size:10px}
+.setting-accordion{padding:0!important;overflow:hidden}
+.setting-accordion>.accordion-summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:9px;padding:17px 20px;user-select:none;min-height:56px}
+.setting-accordion>.accordion-summary::-webkit-details-marker{display:none}
+.setting-accordion>.accordion-summary::marker{content:''}
+.accordion-label{font-size:16px;font-weight:800;letter-spacing:-.3px;flex:1}
+.chevron{border-radius:8px;background:#edf2ff;color:#3158b3;font-size:25px;line-height:23px;width:29px;height:29px;display:grid;place-items:center;transform:rotate(0deg);transition:transform .2s}
+.setting-accordion[open] .chevron{transform:rotate(180deg)}
+.accordion-content{padding:0 20px 20px;border-top:1px solid #edf0f6;padding-top:16px}
+.geo-map{height:315px;width:100%;background:#eef2fa;border:1px solid #dfe6f2;border-radius:14px;overflow:hidden;position:relative;z-index:0}
+.map-placeholder{height:100%;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;color:#687c9e;padding:20px;font-weight:700}
+.map-placeholder small{font-weight:400;font-size:12px;line-height:1.5}
+.map-tools{display:flex;gap:7px;margin-top:10px}.map-tools>.btn{flex:1;padding:9px 7px;min-height:38px;font-size:11px}
+.geo-map .leaflet-container{font-family:inherit}.geo-map .leaflet-control-attribution{font-size:9px}
+[hidden]{display:none!important}
+@media(max-width:480px){.balance-strip{gap:4px}.balance-item{padding:9px 4px}.balance-item>span{font-size:9px;letter-spacing:-.2px}.balance-item strong{font-size:15px;letter-spacing:-.7px}.compact-summary{padding:14px 11px!important}.accordion-content{padding:15px 15px 17px}.setting-accordion>.accordion-summary{padding:14px 15px}.geo-map{height:270px}}
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Мой табель">
+</head>
+<body>
+<div class="app">
+<header class="masthead"><div class="brand"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18m-13 5 2 2 5-5"/></svg></div><div><h1>Мой табель</h1><p>Твой рабочий день — под контролем</p></div></div><span class="pill"><i></i> v5.1 · PWA</span></header>
+<nav class="topnav" aria-label="Разделы"><button class="navbtn active" data-tab="dashboard">Обзор</button><button class="navbtn" data-tab="geo">Геозона</button><button class="navbtn" data-tab="settings">Настройки</button></nav>
+<main>
+<section id="view-dashboard" class="view active"><div id="calendar-notice"></div><div class="dashboard-grid"><div>
+  <article class="card summary-top compact-summary"><div class="eyebrow">Мои часы · общий итог</div>
+    <div class="balance-strip" role="group" aria-label="Балансы часов">
+      <div class="balance-item primary"><span>Баланс</span><strong id="total-balance">+0:00</strong></div>
+      <div class="balance-item"><span>Доп. часы</span><strong id="extra-total">0:00</strong></div>
+      <div class="balance-item"><span>Отгулы</span><strong id="comp-balance">0:00</strong></div>
+      <div class="balance-item"><span>Обед · неделя</span><strong id="lunch-balance">0:00</strong></div>
+    </div>
+    <div class="balance-meta"><span id="balance-caption">По подтверждённым дням</span><span id="balance-hint">Нет записей</span></div>
+    <span class="sr-only" id="comp-hint"></span><span class="sr-only" id="lunch-hint"></span>
+  </article><div class="summary-metrics"><div class="metric"><span>Норма месяца</span><b id="month-norm">—</b></div><div class="metric"><span>Факт всего</span><b id="month-worked">—</b></div><div class="metric"><span>Баланс месяца</span><b id="month-balance">—</b></div><div class="metric"><span>Доп. за месяц</span><b id="month-extra" class="extra-text">—</b></div></div>
+  <p class="info-line">ⓘ &nbsp; Баланс — только по записанным дням. Дополнительные часы и банк отгулов считаются отдельно; использованный отгул не образует долг. Обеденные минуты справочные: они не прибавляются к переработкам.</p>
+  <article class="card"><div class="sectiontitle"><h2>Выбранный день</h2><span class="label-chip" id="day-badge">—</span></div><div id="selected-summary" class="selected-card"></div></article>
+  <article class="card"><div class="sectiontitle"><h2>Последние записи</h2><span class="small muted" id="record-count">0</span></div><div id="recent-list" class="list"></div></article>
+</div><div>
+  <article class="card"><div class="calendar-header"><button class="icon-btn" title="Предыдущий месяц" id="prev-month">‹</button><div class="month-name" id="month-title">—</div><div class="month-actions"><button class="icon-btn" title="Текущий месяц" id="go-today" style="font-size:13px;font-weight:800">◉</button><button class="icon-btn" title="Следующий месяц" id="next-month">›</button></div></div><div class="calendar" id="calendar"></div><div class="legend"><span><i class="legend-dot positive"></i>Плюс</span><span><i class="legend-dot negative"></i>Минус</span><span><i class="legend-dot holiday"></i>Праздник</span><span><i class="legend-dot exempt"></i>Отпуск</span><span><i class="legend-dot extra-work"></i>Доп. часы</span><span><i class="legend-dot comp-dot"></i>Отгул</span><span><i class="legend-dot unknown"></i>Без записи</span></div></article>
+  <article class="card"><div class="sectiontitle"><h2>Как пользоваться</h2></div><div class="notes">Выбери дату → «Изменить день». Можно подставить время своей 1-й или 2-й смены, исправить его, указать отгул за счёт накопленных часов, праздник или выходной. При нулевой норме время автоматически становится дополнительным и может пополнить банк отгулов. Во вкладке «Геозона» можно нарисовать границу на карте и проверить приход/уход при открытом приложении.</div></article>
+</div></div></section>
+<section id="view-geo" class="view"><div class="pageheader"><h2>Геозона работы</h2><p>Фиксация начала и окончания смены по местоположению телефона.</p></div><div class="two-cols"><div>
+  <article class="card"><div class="sectiontitle"><h2>Место работы</h2><span class="label-chip" id="geo-config-badge">Не задано</span></div><div class="field"><label for="geo-mode">Тип границы</label><select id="geo-mode"><option value="radius">Круг · центр и радиус</option><option value="polygon">Контур · точки по периметру</option></select></div>
+<div id="geo-map" class="geo-map"><div class="map-placeholder">🗺️ Карта загружается…<small>Для карты нужен интернет. Координаты можно указать вручную.</small></div></div>
+<div class="map-tools"><button class="btn secondary" id="geo-map-point" type="button">⌖ Центр по нажатию</button><button class="btn ghost" id="geo-clear-points" type="button">Очистить контур</button></div>
+<div class="readout" id="geo-map-status" style="margin:10px 0 14px">Круг: нажми на карте, чтобы выбрать центр. Контур: переключи тип и поставь минимум три точки по границе территории.</div>
+<div class="field" id="geo-polygon-field" hidden><label for="geo-points">Вершины контура (широта, долгота · по одной на строке)</label><textarea id="geo-points" class="input" rows="4" placeholder="55.833000, 49.102000
+55.833700, 49.102800
+55.832900, 49.103400"></textarea><p class="small muted">Можно добавить точки на карте или ввести координаты вручную. Минимум три точки; контур замкнётся автоматически.</p></div><div class="formrow" style="margin-top:18px"><div class="field"><label for="geo-lat">Широта</label><input class="input" id="geo-lat" type="number" step="any" placeholder="55.000000"></div><div class="field"><label for="geo-lng">Долгота</label><input class="input" id="geo-lng" type="number" step="any" placeholder="49.000000"></div></div><div class="formrow"><div class="field"><label for="geo-radius">Радиус, м</label><input class="input" id="geo-radius" type="number" min="50" max="1000" step="10" value="180"></div><div class="field"><label for="geo-accuracy">Макс. погрешность GPS, м</label><input class="input" id="geo-accuracy" type="number" min="20" max="400" step="10" value="100"></div></div><div class="btnrow"><button class="btn secondary" id="use-my-location">📍 Я сейчас на работе</button><button class="btn ghost" id="save-geo">Сохранить границу</button></div><div class="btnrow" style="margin-top:12px"><button class="btn ghost" id="geo-yandex" type="button">Яндекс Карты ↗</button><button class="btn ghost" id="geo-google" type="button">Google Карты ↗</button></div><p class="small muted">Границы сохраняются локально. Картографическая подложка — OpenStreetMap, требуется интернет; точное местоположение телефон запрашивает только с твоего разрешения.</p></article>
+</div><div>
+  <article class="card"><div class="sectiontitle"><h2>Автоматическая отметка</h2><span class="status" id="geo-state">Выключена</span></div><div class="readout" id="geo-readout">Чтобы проверить геозону, укажи место работы и включи отслеживание.</div><div class="btnrow" style="margin-top:15px"><button class="btn" id="geo-toggle">▶ Включить GPS</button><button class="btn ghost" id="geo-check">Проверить GPS</button></div><div class="sectionsep"></div><h2 style="font-size:15px;margin:0 0 10px">Тест без GPS</h2><p class="small muted" style="margin:0 0 12px">Эти кнопки имитируют пересечение границы. Ими можно проверить работу табеля, не находясь на заводе.</p><div class="btnrow"><button class="btn secondary" id="simulate-in">↘ Пришёл</button><button class="btn ghost" id="simulate-out">↗ Ушёл</button></div><p class="small muted" id="test-state">Нет активного посещения</p></article>
+  <article class="card"><div class="sectiontitle"><h2>Ограничения прототипа</h2></div><div class="callout"><b>Важно:</b> браузерное приложение на iPhone не может гарантированно следить за местоположением в фоне, когда Safari закрыт или телефон заблокирован. Для надёжной автоматической геозоны нужна нативная версия для iOS. Реальный GPS обычно доступен только на HTTPS или другом разрешённом защищённом адресе. При открытии обычного HTML-файла геолокация может быть недоступна.</div><p class="small muted">Неточность GPS и задержки определения местоположения могут сдвигать время прихода/ухода. Перед расчётом долга всегда проверяй записи.</p></article>
+</div></div></section>
+<section id="view-settings" class="view"><div class="pageheader"><h2>Настройки</h2><p>Открой нужный раздел стрелочкой. Остальные настройки не занимают место.</p></div><div class="settings-toolbar"><span>После изменений нажми «Сохранить»</span><button class="btn" id="save-settings">Сохранить настройки</button></div><div class="two-cols"><div>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Норма по дням недели</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content"><div id="weekday-fields"></div><p class="small muted">Пример: Пн–Чт по 8 часов, Пт 7 часов, Сб–Вс выходные. Пятничный час уже убран из плана. Обеденные минуты учитываются отдельно без повторного начисления. Сверь норму с табелем работодателя.</p><div class="sectionsep"></div><div class="field"><label for="region">Производственный календарь</label><select id="region"><option value="tatarstan">Татарстан — 2026</option><option value="russia">Россия — 2026</option><option value="none">Только мой график (без праздников)</option></select></div><div class="callout">Праздники и сокращённые дни автоматически заполнены <b>только на 2026 год</b>. Для других лет нужно добавить проверенные календари или скорректировать дни вручную. Локальный график предприятия может отличаться.</div></div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Чередование смен</span><span class="label-chip" id="shift-mode-label">1-я / 2-я</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content">
+    <label class="switch-line" for="alternate-shifts" style="border-top:0;padding-top:0"><span style="font-weight:700;font-size:13px">Чередовать смены каждую неделю</span><input type="checkbox" id="alternate-shifts" checked></label>
+    <div class="formrow">
+      <div class="field"><label for="shift-anchor">Неделя-ориентир</label><input id="shift-anchor" class="input" type="date" value="2026-11-09"></div>
+      <div class="field"><label for="anchor-shift">В эту неделю</label><select id="anchor-shift"><option value="1">Первая смена</option><option value="2">Вторая смена</option></select></div>
+    </div>
+    <p class="small muted">Выбери любую дату из недели, для которой точно знаешь номер смены. С понедельника следующей недели приложение автоматически переключится на другую смену.</p>
+    <div class="sectionsep"></div>
+    <div class="shift-settings" id="shift-time-fields">
+      <div class="field"><label>Первая смена — начало и конец</label><div class="formrow"><input id="shift1-start" class="input" type="time" value="07:00" aria-label="Начало первой смены"><input id="shift1-end" class="input" type="time" value="16:00" aria-label="Конец первой смены"></div></div>
+      <div class="field"><label>Вторая смена — начало и конец</label><div class="formrow"><input id="shift2-start" class="input" type="time" value="15:00" aria-label="Начало второй смены"><input id="shift2-end" class="input" type="time" value="00:00" aria-label="Конец второй смены"></div></div>
+    </div>
+    <p class="small muted">Время приведено для примера. Установи свой реальный график. Если норма дня меньше обычной (например, пятница на час короче), плановое окончание тоже будет раньше. Ночная смена через полночь поддерживается.</p>
+    <div class="shift-preview" id="shift-preview"></div>
+    <button class="btn secondary full" id="save-shifts">Сохранить смены</button><div class="save-indicator" id="shift-save-indicator">Настройки смен хранятся на этом устройстве</div>
+  </div></details>
+</div><div>
+  <details class="card setting-accordion" id="break-accordion"><summary class="accordion-summary"><span class="accordion-label">Обеденные перерывы</span><span class="label-chip" id="break-mode-label">48 / 42 мин</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content">
+    <p class="small muted">У первой и второй смены могут быть разные обеды. Укажи продолжительность в минутах — приложение будет учитывать нужную величину автоматически.</p>
+    <div class="formrow">
+      <div class="field"><label for="break-shift1">1-я смена · обед (мин)</label><input id="break-shift1" class="input mono" type="number" inputmode="numeric" min="0" max="240" step="1" value="48"></div>
+      <div class="field"><label for="break-shift2">2-я смена · обед (мин)</label><input id="break-shift2" class="input mono" type="number" inputmode="numeric" min="0" max="240" step="1" value="42"></div>
+    </div>
+    <div class="readout" id="break-summary">Первая смена: 48 мин · Вторая смена: 42 мин</div>
+    <p class="small muted">Эти значения используются при расчёте фактически отработанных часов и автоматическом заполнении смен. В редакторе отдельного дня обед можно переопределить вручную.</p>
+    <button class="btn secondary full" id="save-breaks">Сохранить обеды</button>
+    <div class="save-indicator" id="break-save-indicator">Если поменяют обед, просто введи новые значения и сохрани.</div>
+    <p class="small muted">Важно: счётчик «12 минут за рабочий день → ранний уход в пятницу» находится в отдельном разделе и сам по себе не меняет этот перерыв.</p>
+  </div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Учёт времени</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content"><div class="field"><label for="break-threshold">Автоматически вычитать перерыв, если смена не короче (часов)</label><input id="break-threshold" class="input" type="number" min="0" max="24" step="0.5"></div><div class="field"><label for="start-balance">Начальный баланс часов, со знаком</label><input id="start-balance" class="input" placeholder="+00:00 или -02:30"></div><p class="small muted">Начальный баланс удобно использовать, если до начала ведения табеля уже есть переработка или долг. Формат: +02:30, -01:00.</p><div class="save-indicator" id="storage-status">Записи и настройки сохраняются на устройстве после нажатия «Сохранить».</div></div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Банк отгулов</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content">
+  <div class="field"><label for="start-comp">Начальный остаток отгулов (ч:мин)</label><input id="start-comp" class="input mono" placeholder="00:00"></div><p class="small muted">Если уже накоплены отгулы до начала учёта, укажи остаток. В выходной часы по умолчанию добавляются и в «Доп. часы», и в банк отгулов. Если за конкретный выход отгул не положен — сними начисление при редактировании дня. Переход между годами не обнуляет банк автоматически.</p>
+  </div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Обеденный час в пятницу</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content">
+  <label class="switch-line" for="lunch-enabled"><span style="font-weight:700;font-size:13px">Показывать накопление обеденных минут</span><input id="lunch-enabled" type="checkbox" checked></label>
+  <div class="formrow"><div class="field"><label for="lunch-daily">Минут в рабочий день</label><input id="lunch-daily" class="input" type="number" min="0" max="60" value="12"></div><div class="field"><label for="lunch-friday">Расход в пятницу, мин</label><input id="lunch-friday" class="input" type="number" min="0" max="180" value="60"></div></div>
+  <p class="small muted">Отдельный справочный счётчик: 12 × 5 = 60 минут за рабочую неделю. В пятницу списывается накопленное (не больше 60 минут). Поскольку пятница уже сокращена до 7 часов, эти минуты не меняют общий баланс. Если в отдельный день обед не сокращался — отключи начисление в записи дня.</p>
+  </div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Импорт календаря по фото</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content">
+  <p class="small muted">Выбери фотографию производственного календаря со списком дат и подписями. Распознавание работает по интернету (библиотека Tesseract.js), без отправки изображения на наш сервер. Цветные клетки без текстовых пояснений могут не распознаться: проверяй предложенные правки.</p>
+  <div class="field"><label for="calendar-image">Фотография календаря</label><input class="input" id="calendar-image" type="file" accept="image/*"></div>
+  <img id="calendar-photo-preview" alt="Предпросмотр загруженного календаря" style="width:100%;max-height:230px;object-fit:contain;border-radius:12px;background:#f6f7fb;display:none;margin:0 0 12px">
+  <div class="btnrow"><button class="btn secondary" id="recognize-calendar">Распознать фото</button><button class="btn ghost" id="parse-calendar">Разобрать текст</button></div>
+  <div class="save-indicator" id="calendar-ocr-status">Сначала выбери изображение. Можно также вручную вставить текст ниже.</div>
+  <div class="field"><label for="calendar-ocr-text">Распознанный текст (можно исправлять)</label><textarea id="calendar-ocr-text" rows="4" placeholder="Например: 06.11.2026 — выходной; 03.11.2026 — сокращённый на 1 час"></textarea></div>
+  <div class="field"><label for="calendar-manual-date">Добавить правку вручную</label><div class="formrow"><input type="date" class="input" id="calendar-manual-date"><select id="calendar-manual-kind"><option value="off">Выходной</option><option value="holiday">Праздник</option><option value="short">Сокращённый на 1 час</option><option value="work">Рабочий день</option></select></div><button class="btn ghost" style="margin-top:9px" id="calendar-manual-add">Добавить к проверке</button></div>
+  <div id="calendar-import-preview" class="list"></div>
+  <div class="btnrow" style="margin-top:10px"><button class="btn" id="apply-calendar" disabled>Применить проверенные даты</button><button class="btn danger" id="clear-calendar-overrides">Очистить правки</button></div>
+  <p class="small muted">Импорт изменяет нормы по датам, но не стирает ручные записи о фактически отработанных часах. Перед массовыми изменениями сделай резервную копию.</p>
+  </div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Резервная копия</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content"><p class="small muted">Записи и настройки (включая время двух смен и чередование) сохраняются в браузере на этом устройстве. При очистке данных браузера, смене адреса приложения или открытии как отдельного файла сохранение может быть ненадёжным. Чтобы не потерять табель, делай резервную копию JSON.</p><div class="btnrow"><button class="btn secondary" id="export-data">↓ Скачать JSON</button><button class="btn ghost" id="import-data">↑ Загрузить JSON</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><div class="sectionsep"></div><button class="btn danger full" id="erase-data">Удалить все записи</button></div></details>
+</div></div></section>
+</main>
+<footer class="footer">Мой табель · v5.1 PWA · без сервера · только на устройстве<br>Не официальный табель работодателя и не система расчёта зарплаты.<style>.pwa-info{margin-top:10px;color:#687b96;font-size:12px;line-height:1.5;text-align:center}.pwa-info button{font-size:12px;min-height:36px;margin:8px auto 0;display:block}.pwa-info button[hidden]{display:none}</style><div class="pwa-info" id="pwa-info"><span id="pwa-status" role="status">Проверка офлайн-режима…</span><button class="btn secondary" id="pwa-persist" hidden>Запросить постоянное хранение</button></div></footer>
+</div>
+<nav class="mobile-nav" aria-label="Навигация"><button class="active" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Табель</button><button data-tab="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Геозона</button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></svg>Настройки</button></nav>
+<div class="modalback" id="modal-back" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sectiontitle"><h2 id="modal-title">Изменить день</h2><button class="icon-btn" id="close-modal" aria-label="Закрыть">×</button></div><div id="day-form"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);
+const STORAGE='moy-tabel-v1';
+const DEFAULT={version:1,days:{},calendarOverrides:{},settings:{startCompBalance:0,lunchEnabled:true,lunchDaily:12,lunchFriday:60,week:[480,480,480,480,420,0,0],region:'tatarstan',breakMinutes:48,breakShift1:48,breakShift2:42,breakThreshold:360,startingBalance:0,alternatingShifts:true,shiftAnchor:'2026-11-09',anchorShift:1,shift1Start:'07:00',shift1End:'16:00',shift2Start:'15:00',shift2End:'00:00'},geo:{lat:null,lng:null,radius:180,accuracy:100,mode:'radius',polygon:[]}};
+const clone=x=>JSON.parse(JSON.stringify(x));
+let state=clone(DEFAULT);try{let raw=localStorage.getItem(STORAGE);if(raw){const obj=JSON.parse(raw);if(obj&&obj.version===1&&obj.days&&obj.settings){state={...clone(DEFAULT),...obj,calendarOverrides:{...clone(DEFAULT).calendarOverrides,...obj.calendarOverrides},settings:{...clone(DEFAULT).settings,...obj.settings},geo:{...clone(DEFAULT).geo,...obj.geo}}}}}catch(e){console.warn('Storage error',e)}
+const pad=v=>String(v).padStart(2,'0');
+const now=new Date();let viewY=now.getFullYear(),viewM=now.getMonth(),selected=dateKey(now),modalDate=null;
+let geoWatch=null,geoInside=null,geoCandidate=null,geoCandidateSince=0,geoLastPoint=null,geoLastEvent='';
+const months=['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь'];
+const weekdays=['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+function dateKey(d){return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`}
+function dateFrom(k){const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)}
+function fmtDate(k){return dateFrom(k).toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'})}
+function weekIndex(date){return (date.getDay()+6)%7}
+function parseHHMM(v){v=String(v??'').trim();let match=v.match(/^([+-]?)(\d{1,4})(?::([0-5]\d))?$/);if(!match) return null;let n=Number(match[2])*60+Number(match[3]||0);if(n>100000)return null;return (match[1]==='-'?-1:1)*n}
+function timeOfDay(v){if(!/^\d{2}:\d{2}$/.test(v||''))return null;let [h,m]=v.split(':').map(Number);return h<24&&m<60?h*60+m:null}
+function hoursFmt(min){const neg=min<0?'−':'';min=Math.round(Math.abs(min));return neg+Math.floor(min/60)+':'+pad(min%60)}
+function signedFmt(min){return (min<0?'−':'+')+hoursFmt(Math.abs(min))}
+function simpleFmt(min){return hoursFmt(min)+' ч'}
+function save(){try{localStorage.setItem(STORAGE,JSON.stringify(state));if($('storage-status'))$('storage-status').textContent='✓ Сохранено в браузере этого устройства';return true}catch(e){if($('storage-status'))$('storage-status').textContent='Не удалось сохранить данные. Выгрузи резервную копию!';toast('Не удалось сохранить. Проверь разрешения и память браузера.');return false}}
+function escapeHTML(str){return String(str??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+let toastTimer;function toast(s){const t=$('toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3400)}
+// Фактические нерабочие даты 2026 года, с переносами РФ и региональными праздниками РТ.
+const rfOff=new Set(['2026-01-01','2026-01-02','2026-01-05','2026-01-06','2026-01-07','2026-01-08','2026-01-09','2026-02-23','2026-03-09','2026-05-01','2026-05-11','2026-06-12','2026-11-04','2026-12-31']);
+const rfShort=new Set(['2026-04-30','2026-05-08','2026-06-11','2026-11-03']);
+const rtOff=new Set(['2026-03-20','2026-05-27','2026-11-06']);
+const rtShort=new Set(['2026-03-19','2026-05-26','2026-11-05']);
+const holidays={
+ '2026-01-01':'Новогодние каникулы','2026-01-02':'Новогодние каникулы','2026-01-05':'Новогодние каникулы','2026-01-06':'Новогодние каникулы','2026-01-07':'Рождество','2026-01-08':'Новогодние каникулы','2026-01-09':'Перенос выходного','2026-02-23':'День защитника Отечества','2026-03-09':'Перенос выходного 8 Марта','2026-03-20':'Ураза-байрам','2026-05-01':'Праздник Весны и Труда','2026-05-11':'Перенос выходного 9 Мая','2026-05-27':'Курбан-байрам','2026-06-12':'День России','2026-11-04':'День народного единства','2026-11-06':'День Конституции Татарстана','2026-12-31':'Перенос выходного'};
+function baseline(k){const d=dateFrom(k),i=weekIndex(d),year=d.getFullYear(),reg=state.settings.region;let p=Number(state.settings.week[i])||0,off=false,holiday='',short=false;
+ if(year===2026&&reg!=='none'){
+  off=rfOff.has(k)||(reg==='tatarstan'&&rtOff.has(k));
+  short=rfShort.has(k)||(reg==='tatarstan'&&rtShort.has(k));
+  if(off){p=0;holiday=holidays[k]||'Праздничный день'}else if(short&&p>0)p=Math.max(0,p-60);
+ }
+  const override=state.calendarOverrides?.[k];if(override){
+   if(override.kind==='off'||override.kind==='holiday'){p=0;off=true;holiday=override.kind==='holiday'?'Праздник (импорт)':'Выходной (импорт)';short=false}
+   else if(override.kind==='short'){if(p>0&&!short)p=Math.max(0,p-60);short=true;holiday='Сокращённый день (импорт)'}
+   else if(override.kind==='work'){p=Number(state.settings.week[i])||0;if(!p)p=480;off=false;holiday='Рабочий день (импорт)';short=false}
+  }
+  if(i>4&&p===0&&!holiday)holiday='Выходной';
+  return {plan:p,off,holiday,short,unverified:year!==2026&&reg!=='none'};
+}
+// Определяем смену от произвольной даты-ориентира по понедельникам, UTC избегает сдвигов из-за перехода на летнее время.
+function mondayUTC(k){const d=dateFrom(k),w=weekIndex(d);return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()-w)}
+function shiftNo(k){const settings=state.settings;const first=Number(settings.anchorShift)===2?2:1;if(settings.alternatingShifts===false)return first;const anchor=/^\d{4}-\d{2}-\d{2}$/.test(settings.shiftAnchor||'')?settings.shiftAnchor:'2026-11-09';const delta=Math.round((mondayUTC(k)-mondayUTC(anchor))/604800000);return ((delta%2+2)%2===0)?first:3-first}
+function timeFmt(m){return pad(((Math.floor(m/60)%24)+24)%24)+':'+pad(((m%60)+60)%60)}
+function breakForShift(k){const st=state.settings;const n=shiftNo(k);return Number(st[n===1?'breakShift1':'breakShift2']??st.breakMinutes??60)}
+function shiftSession(k,plannedMinutes){if(!(plannedMinutes>0))return null;const s=state.settings,n=shiftNo(k),a=timeOfDay(n===1?s.shift1Start:s.shift2Start),b=timeOfDay(n===1?s.shift1End:s.shift2End);if(a==null||b==null)return null;let gross=b-a;if(gross<=0)gross+=1440;const fullDay=Math.max(...s.week.map(Number),0);const adjusted=gross+plannedMinutes-(gross-breakForShift(k));if(adjusted<=0||adjusted>1440)return null;return {start:timeFmt(a),end:timeFmt(a+adjusted),overnight:a+adjusted>=1440,shift:n}}
+function shiftLabel(k,plan){const v=shiftNo(k),t=shiftSession(k,plan);return `${v}-я смена${t?' · '+t.start+'–'+t.end+(t.overnight?' (следующий день)':''):''}`}
+ function dayInfo(k){const base=baseline(k),entry=state.days[k]||null;let kind=entry?.kind||'default',plan=entry?.planOverride!=null?Math.max(0,Number(entry.planOverride)):base.plan;
+  if(kind==='holiday'||kind==='off')plan=0;
+  if(kind==='work'&&entry?.planOverride==null)plan=state.settings.week[weekIndex(dateFrom(k))]||0;
+  const exempt=kind==='vacation'||kind==='sick',effectivePlan=exempt?0:plan;
+  let raw=0,open=false;for(const ss of entry?.sessions||[]){const a=timeOfDay(ss.start),b=timeOfDay(ss.end);if(a!=null){if(b!=null){let diff=b-a;if(diff<0)diff+=1440;raw+=diff}else{const nowTime=new Date(),opened=dateFrom(k);opened.setHours(Math.floor(a/60),a%60,0,0);const elapsed=Math.floor((nowTime-opened)/60000);if(elapsed>=0&&elapsed<=1440){raw+=elapsed;open=true}}}}
+  const br=entry?.breakOverride!=null?Math.max(0,Number(entry.breakOverride)):(raw>=state.settings.breakThreshold?breakForShift(k):0);
+  const worked=entry?.workedOverride!=null?Math.max(0,Number(entry.workedOverride)):Math.max(0,raw-Math.min(raw,br));
+  const extra=entry?.extraMinutes==null?(effectivePlan===0?worked:0):Math.min(worked,Math.max(0,Number(entry.extraMinutes)||0));
+  const regularWorked=Math.max(0,worked-extra),recorded=Boolean(entry?.confirmed);
+  const shortfall=Math.max(0,effectivePlan-regularWorked);
+  const compEligible=kind==='timeoff'||entry?.absenceKind==='comp';
+  const requestedUsed=entry?.compUsedOverride==null?(compEligible?shortfall:0):Math.max(0,Number(entry.compUsedOverride)||0);
+  const compUsed=recorded?Math.min(shortfall,requestedUsed):0;
+  const compEarned=recorded?(entry?.compEarnedOverride!=null?Math.max(0,Number(entry.compEarnedOverride)||0):(entry?.compCredit===false?0:extra)):0;
+  const change=recorded?(regularWorked-effectivePlan+compUsed):0;
+  return {entry,kind,base,plan,effectivePlan,exempt,worked,extra,regularWorked,raw,open,breakMinutes:br,recorded,change,shortfall,compUsed,compEarned,absenceKind:entry?.absenceKind||'debt',holiday:kind==='holiday'?'Праздник':kind==='off'?'Выходной':base.holiday};
+ }
+ function totals(){let balance=Number(state.settings.startingBalance)||0,recordCount=0,wholeWorked=0,wholeDebt=0,extra=0,compEarned=0,compUsed=0;
+  for(const k of Object.keys(state.days)){const d=dayInfo(k);if(d.recorded){recordCount++;balance+=d.change;wholeWorked+=d.worked;extra+=d.extra;compEarned+=d.compEarned;compUsed+=d.compUsed;if(d.change<0)wholeDebt-=d.change}}
+  return {balance,recordCount,wholeWorked,wholeDebt,extra,compEarned,compUsed,compBalance:(Number(state.settings.startCompBalance)||0)+compEarned-compUsed};
+ }
+ function monthTotals(y,m){let norm=0,worked=0,net=0,missing=0,confirmed=0,days=0,debt=0,comp=0,exempt=0,extra=0,compEarned=0,compUsed=0;
+  const t=dateKey(new Date());for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const k=dateKey(new Date(y,m,n,12)),v=dayInfo(k);norm+=v.effectivePlan;
+   if(v.recorded){worked+=v.worked;extra+=v.extra;net+=v.change;confirmed++;compEarned+=v.compEarned;compUsed+=v.compUsed;if(v.change<0)debt-=v.change;if(v.exempt)exempt+=v.plan}
+   else if(k<t&&v.effectivePlan>0)missing++;if(v.effectivePlan>0)days++;
+  }return {norm,worked,net,missing,confirmed,days,debt,comp,exempt,extra,compEarned,compUsed};
+ }
+ function lunchWeek(k){const s=state.settings,start=mondayUTC(k),daily=Number(s.lunchDaily)||0;let earned=0,eligible=0;
+  for(let i=0;i<5;i++){const date=new Date(start+i*86400000),dk=date.toISOString().slice(0,10),d=dayInfo(dk);if(!d.recorded||d.worked<=0||d.effectivePlan<=0||d.entry?.lunchCredit===false)continue;earned+=daily;eligible++}
+  const friday=new Date(start+4*86400000).toISOString().slice(0,10),f=dayInfo(friday);
+  const redeemed=(f.recorded&&f.worked>0&&f.effectivePlan>0&&f.entry?.lunchUse!==false)?Math.min(earned,Math.max(0,Number(s.lunchFriday)||0)):0;
+  return {earned,redeemed,balance:earned-redeemed,eligible};
+ }
+function showTab(tab){for(const name of ['dashboard','geo','settings'])$('view-'+name).classList.toggle('active',name===tab);for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b.dataset.tab===tab);if(tab==='settings')renderSettings();if(tab==='geo'){renderGeo();ensureGeoMap();}if(tab==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function renderDashboard(){const totalsAll=totals(),month=monthTotals(viewY,viewM);$('total-balance').textContent=signedFmt(totalsAll.balance);$('balance-hint').textContent=totalsAll.recordCount?`${totalsAll.recordCount} отмеченных дней · общий итог`:'Нет отмеченных смен';
+ $('balance-caption').textContent='По внесённым дням, включая начальный остаток · без дополнительных часов';$('month-norm').textContent=simpleFmt(month.norm);$('month-worked').textContent=simpleFmt(month.worked);$('month-balance').textContent=signedFmt(month.net);$('month-extra').textContent=simpleFmt(month.extra);$('extra-total').textContent=hoursFmt(totalsAll.extra);
+  $('comp-balance').textContent=signedFmt(totalsAll.compBalance);$('comp-hint').textContent='Начислено '+hoursFmt(totalsAll.compEarned)+' · использовано '+hoursFmt(totalsAll.compUsed);
+  const lunch=lunchWeek(selected);$('lunch-balance').textContent=state.settings.lunchEnabled?hoursFmt(lunch.balance):'выкл.';$('lunch-hint').textContent=state.settings.lunchEnabled?'Начислено '+lunch.earned+' мин · использовано '+lunch.redeemed+' мин · неделя выбранной даты':'Включи в настройках';
+ $('month-balance').className=month.net<0?'negative':month.net>0?'positive':'zero';
+ $('month-title').textContent=months[viewM].charAt(0).toUpperCase()+months[viewM].slice(1)+' '+viewY;
+ $('calendar-notice').innerHTML=viewY!==2026&&state.settings.region!=='none'?'<div class="notice-ribbon">Для '+viewY+' года официальный производственный календарь ещё не загружен в прототип. Норма рассчитана только по твоему недельному расписанию; праздники можно отметить вручную.</div>':'';
+ const grid=$('calendar');let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="cal-dayname">${x}</div>`).join('');const first=weekIndex(new Date(viewY,viewM,1));for(let z=0;z<first;z++)html+='<div class="day empty"></div>';
+ const today=dateKey(new Date());for(let n=1;n<=new Date(viewY,viewM+1,0).getDate();n++){
+ const k=dateKey(new Date(viewY,viewM,n,12)),d=dayInfo(k);let klass='day';if(d.effectivePlan===0)klass+=' weekend';if(d.holiday&&d.effectivePlan===0)klass+=' holiday';if(d.recorded){klass+=' recorded';if(d.exempt)klass+=' exempt';else if(d.compUsed>0)klass+=' exempt';else if(d.extra>0)klass+=' extra-work';else if(d.change>0)klass+=' pos';else if(d.change<0)klass+=' neg'}if(k===today)klass+=' today';if(k===selected)klass+=' selected';
+ const detail=d.recorded?(d.exempt?'Уваж.':d.compUsed>0?'Отгул '+hoursFmt(d.compUsed):d.extra>0?'Доп. '+hoursFmt(d.extra)+(d.change!==0?' / '+signedFmt(d.change):''):signedFmt(d.change)):(d.holiday&&d.effectivePlan===0?'Выходн.':d.base.short?'−1ч норма':'');const sc=d.effectivePlan>0?`<small class="shift-tag">${shiftNo(k)}см</small>`:'';html+=`<button class="${klass}" data-date="${k}" title="${escapeHTML(fmtDate(k))}: ${escapeHTML(d.holiday||'Рабочий день')} · ${escapeHTML(shiftLabel(k,d.effectivePlan))}" aria-label="${escapeHTML(fmtDate(k))}"><span class="n">${n}${sc}</span><span class="sub">${detail||'&nbsp;'}</span></button>`;
+ }
+ grid.innerHTML=html;grid.querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.date;renderDashboard()}));
+ const d=dayInfo(selected);$('day-badge').textContent=d.recorded?(d.open?'Смена идёт':d.exempt?'Освобождён':d.compUsed>0?'Отгул':d.extra>0?'Доп. часы':d.change>0?'Переработка':d.change<0?'Недоработка':'В норме'):(d.holiday&&d.effectivePlan===0?'Выходной':'Не заполнен');
+ $('selected-summary').innerHTML=`<div class="date-head"><div><span class="eyebrow">${weekdays[weekIndex(dateFrom(selected))]}</span><h3>${escapeHTML(fmtDate(selected))}</h3><span class="small muted">${escapeHTML(d.effectivePlan>0?shiftLabel(selected,d.effectivePlan):d.holiday||'Выходной')}</span></div></div><div class="details-grid"><div><label>Норма</label><strong>${hoursFmt(d.effectivePlan)}</strong></div><div><label>Факт</label><strong>${d.recorded?hoursFmt(d.worked):'—'}</strong></div><div><label>Баланс</label><strong class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${d.recorded?signedFmt(d.change):'—'}</strong></div><div><label>Доп. часы</label><strong class="extra-text">${d.recorded?hoursFmt(d.extra):'—'}</strong></div></div><div class="btnrow"><button class="btn ghost" id="edit-day" style="flex:2">✎ Изменить день</button><button class="btn" id="mark-full">✓ Отработано</button></div>${d.entry?.note?`<div class="notes">${escapeHTML(d.entry.note)}</div>`:''}`;
+ $('edit-day').onclick=()=>openDay(selected);$('mark-full').onclick=()=>fullDay(selected);
+ const rec=Object.keys(state.days).filter(k=>dayInfo(k).recorded).sort().reverse().slice(0,6);$('record-count').textContent=rec.length?'последние '+rec.length:'пока нет';$('recent-list').innerHTML=rec.length?rec.map(k=>{const d=dayInfo(k);return `<button class="recordline" data-rec="${k}" style="width:100%;border:0;text-align:left;cursor:pointer"><div><strong>${escapeHTML(fmtDate(k))}</strong><span>${d.exempt?'Отпуск / больничный':d.worked?`Отработано ${hoursFmt(d.worked)}`:'Без работы'}${d.extra>0?' · доп. '+hoursFmt(d.extra):''}${d.compUsed>0?' · отгул '+hoursFmt(d.compUsed):''} · план ${hoursFmt(d.effectivePlan)}</span></div><em class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${d.extra>0?'<span class="extra-text">Доп. '+hoursFmt(d.extra)+'</span>':''}${d.change!==0?signedFmt(d.change):''}</em></button>`}).join(''):'<div class="empty-state">Здесь появятся сохранённые дни. Выбери дату и нажми «Изменить день».</div>';
+ $('recent-list').querySelectorAll('[data-rec]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.rec;viewY=dateFrom(selected).getFullYear();viewM=dateFrom(selected).getMonth();openDay(selected)}));
+}
+$('prev-month').onclick=()=>{viewM--;if(viewM<0){viewM=11;viewY--}selected=dateKey(new Date(viewY,viewM,1,12));renderDashboard()};
+$('next-month').onclick=()=>{viewM++;if(viewM>11){viewM=0;viewY++}selected=dateKey(new Date(viewY,viewM,1,12));renderDashboard()};
+$('go-today').onclick=()=>{const n=new Date();viewY=n.getFullYear();viewM=n.getMonth();selected=dateKey(n);renderDashboard()};
+
+
+function fullDay(k){
+ const info=dayInfo(k);if(info.recorded&&!confirm('Заменить существующую запись полной сменой?'))return;
+ const plan=info.base.plan;
+ const target=plan>0?plan:Math.max(...state.settings.week.map(Number),480);
+ const suggestion=shiftSession(k,target);
+ if(!suggestion){toast('Проверь время смены в настройках');return}
+ state.days[k]={kind:'default',planOverride:null,breakOverride:null,workedOverride:null,sessions:[{start:suggestion.start,end:suggestion.end,source:'plan'}],absenceKind:'debt',confirmed:true,note:plan>0?'Смена по расписанию ('+suggestion.shift+'-я)':'Выход на работу в нерабочий день'};
+ if(save())toast('День отмечен как отработанный');renderDashboard();
+}
+function kindForEdit(d){return d.entry?.kind||'default'}
+ function openDay(k){modalDate=k;const d=dayInfo(k),e=d.entry||{},suggestion=shiftSession(k,d.effectivePlan);$('modal-title').textContent=fmtDate(k);
+  $('day-form').innerHTML=`<div class="field"><label for="edit-kind">Тип дня</label><select id="edit-kind"><option value="default">По производственному календарю</option><option value="work">Рабочий день (вручную)</option><option value="off">Выходной (норма 0)</option><option value="holiday">Праздник (норма 0)</option><option value="timeoff">Отгул (из банка отгулов)</option><option value="vacation">Отпуск (без долга)</option><option value="sick">Больничный (без долга)</option></select></div>
+  <div class="formrow"><div class="field"><label for="edit-plan">Норма, ч:мин</label><input class="input mono" id="edit-plan" value="${hoursFmt(d.plan)}"></div><div class="field"><label for="edit-break">Перерыв, минут</label><input class="input mono" id="edit-break" type="number" min="0" max="300" placeholder="Авто: ${breakForShift(k)}" value="${e.breakOverride??''}"></div></div>
+  <p class="help">Норма уже заполнена. Обед зависит от выбранной смены (если поле пустое). Время начала и конца подставлено по смене, но его можно изменить.</p>
+  <div class="sectionsep"></div><div class="notes" style="margin-bottom:12px">План: <b>${escapeHTML(shiftLabel(k,d.effectivePlan))}</b>. Начало и конец автоматически заполняются по выбранной неделе.</div>
+  <div class="sectiontitle" style="margin:0 0 10px"><h2 style="font-size:15px">Приход и уход</h2><button class="btn ghost" id="add-session" style="padding:9px 11px;min-height:36px">+ Интервал</button></div>
+  <div class="btnrow" style="margin-bottom:10px"><button class="btn secondary" id="fill-plan-session" ${suggestion?'':'disabled'}>↙ Подставить мою смену</button></div><div id="edit-sessions"></div>
+  <div class="formrow"><div class="field"><label for="edit-worked">Факт вручную, ч:мин</label><input class="input mono" id="edit-worked" placeholder="Авто по времени" value="${e.workedOverride!=null?hoursFmt(e.workedOverride):''}"></div><div class="field"><label for="edit-absence">Недоработка за счёт</label><select id="edit-absence"><option value="debt">Долг (не отработано)</option><option value="comp">Отгул (из банка)</option></select></div></div>
+  <p class="help">Факт автоматически считается из времени прихода и ухода с вычетом перерыва. Если укажешь «Отгул», недоработка будет вычтена из банка отгулов, но не из основного баланса.</p>
+  <div class="sectionsep"></div>
+  <div class="field"><label for="edit-extra">Дополнительные часы, ч:мин</label><input class="input mono" id="edit-extra" placeholder="Авто для выходных/праздников" value="${e.extraMinutes!=null?hoursFmt(e.extraMinutes):''}"></div>
+  <div class="formrow"><div class="field"><label for="edit-comp-earned">Начислить отгулов, ч:мин</label><input class="input mono" id="edit-comp-earned" placeholder="Авто по доп. часам" value="${e.compEarnedOverride!=null?hoursFmt(e.compEarnedOverride):''}"></div><div class="field"><label for="edit-comp-used">Использовать отгулов, ч:мин</label><input class="input mono" id="edit-comp-used" placeholder="Авто по недоработке" value="${e.compUsedOverride!=null?hoursFmt(e.compUsedOverride):''}"></div></div>
+  <label class="checkbox-line"><input id="edit-comp-credit" type="checkbox" ${e.compCredit===false?'':'checked'}><span>Зачислять дополнительные часы в банк отгулов (если поле начисления пустое). За выходной с 5 часами работы получишь +5 часов и в «Доп.», и в банк, но не в основной баланс.</span></label>
+  <p class="help">В поле использования можно указать только часть недоработки: остаток останется долгом. Если весь день — отгул, выбери тип «Отгул».</p>
+  <div class="sectionsep"></div><label class="checkbox-line"><input id="edit-lunch-credit" type="checkbox" ${e.lunchCredit===false?'':'checked'}><span>Начислить 12 обеденных минут за этот рабочий день (только справочный учёт).</span></label>
+  <label class="checkbox-line" id="edit-lunch-friday-wrap" style="${weekIndex(dateFrom(k))===4?'':'display:none'}"><input id="edit-lunch-friday" type="checkbox" ${e.lunchUse===false?'':'checked'}><span>В пятницу использован накопленный обеденный час для раннего ухода.</span></label>
+  <div class="field"><label for="edit-note">Комментарий</label><textarea id="edit-note" placeholder="Например: с 07:00 до 11:00, остальное — отгул">${escapeHTML(e.note||'')}</textarea></div>
+  <div class="previewbox" id="edit-preview"></div><div class="btnrow" style="margin-top:17px"><button class="btn" id="save-day" style="flex:2">Сохранить день</button><button class="btn danger" id="delete-day">Удалить запись</button></div>`;
+  $('edit-kind').value=kindForEdit(d);$('edit-absence').value=e.absenceKind||(e.kind==='timeoff'?'comp':'debt');
+  const sessions=Array.isArray(e.sessions)&&e.sessions.length?e.sessions:(!d.recorded&&suggestion?[{start:suggestion.start,end:suggestion.end}]:[]);
+  if(sessions.length)sessions.forEach(ss=>appendSession(ss.start,ss.end));else appendSession('','');
+  $('add-session').onclick=()=>appendSession('','');$('fill-plan-session').onclick=()=>{if(!suggestion)return;$('edit-sessions').innerHTML='';appendSession(suggestion.start,suggestion.end);$('edit-worked').value='';refreshEditPreview()};
+  $('edit-kind').addEventListener('change',()=>{const kind=$('edit-kind').value;const off=['off','holiday','vacation','sick','timeoff'].includes(kind);
+   if(['timeoff','vacation','sick'].includes(kind)||(off&&!d.recorded)){$('edit-sessions').innerHTML='';appendSession('','');$('edit-worked').value='';if(kind==='timeoff')$('edit-comp-used').value=''}
+   if(kind==='timeoff')$('edit-absence').value='comp';
+   if(kind==='off'||kind==='holiday')$('edit-plan').value='0:00';
+   else if(kind==='default'||kind==='work'||kind==='timeoff')$('edit-plan').value=hoursFmt(baseline(k).plan|| (kind==='work'?Number(state.settings.week[weekIndex(dateFrom(k))])||480:0));
+   refreshEditPreview()});
+  $('save-day').onclick=saveDayEditor;$('delete-day').onclick=()=>{if(!state.days[k]){closeModal();return}if(confirm('Удалить отметку за этот день?')){delete state.days[k];save();closeModal();renderDashboard();toast('Запись удалена')}};
+  for(const el of $('day-form').querySelectorAll('input,select'))el.addEventListener('input',refreshEditPreview);refreshEditPreview();$('modal-back').classList.add('show');document.body.style.overflow='hidden';
+ }
+function appendSession(a,b){const div=document.createElement('div');div.className='sessionrow';div.innerHTML=`<div class="field"><label>Пришёл</label><input class="input edit-in" type="time" value="${escapeHTML(a||'')}"></div><div class="field"><label>Ушёл</label><input class="input edit-out" type="time" value="${escapeHTML(b||'')}"></div><button type="button" aria-label="Удалить интервал">×</button>`;$('edit-sessions').appendChild(div);div.querySelector('button').onclick=()=>{div.remove();refreshEditPreview()};div.querySelectorAll('input').forEach(el=>el.addEventListener('input',refreshEditPreview))}
+ function readEditor(){let err='';const kind=$('edit-kind').value,p=parseHHMM($('edit-plan').value);if(p==null||p<0||p>1440)err='Норма: введи часы в формате 08:00 (0–24 ч).';
+  const bs=$('edit-break').value.trim();let br=bs===''?null:Number(bs);if(br!==null&&(!Number.isFinite(br)||br<0||br>300))err='Перерыв должен быть от 0 до 300 минут.';
+  const ws=$('edit-worked').value.trim();let workedOverride=ws===''?null:parseHHMM(ws);if(ws!==''&&(workedOverride==null||workedOverride<0||workedOverride>2880))err='Факт вручную: введи время 06:00.';
+  const xs=$('edit-extra').value.trim();let extraMinutes=xs===''?null:parseHHMM(xs);if(xs!==''&&(extraMinutes==null||extraMinutes<0||extraMinutes>2880))err='Проверь дополнительные часы.';
+  const cs=$('edit-comp-earned').value.trim();let compEarnedOverride=cs===''?null:parseHHMM(cs);if(cs!==''&&(compEarnedOverride==null||compEarnedOverride<0||compEarnedOverride>2880))err='Проверь начисление отгулов.';
+  const us=$('edit-comp-used').value.trim();let compUsedOverride=us===''?null:parseHHMM(us);if(us!==''&&(compUsedOverride==null||compUsedOverride<0||compUsedOverride>2880))err='Проверь использование отгулов.';
+  const sessions=[];for(const row of $('edit-sessions').children){const a=row.querySelector('.edit-in').value,b=row.querySelector('.edit-out').value;if(a||b){if(!a||!b){if(workedOverride===null)err='Укажи время прихода и ухода.'}else sessions.push({start:a,end:b,source:'manual'})}}
+  const defaultPlan=baseline(modalDate).plan;const planOverride=(kind==='default'&&p===defaultPlan)?null:p;
+  return {err,entry:{kind,planOverride,breakOverride:br,workedOverride,sessions,extraMinutes,compEarnedOverride,compUsedOverride,compCredit:$('edit-comp-credit').checked,absenceKind:kind==='timeoff'?'comp':$('edit-absence').value,lunchCredit:$('edit-lunch-credit').checked,lunchUse:$('edit-lunch-friday').checked,note:$('edit-note').value.trim(),confirmed:true}};
+ }
+ function refreshEditPreview(){if(!modalDate)return;const {err:initialError,entry}=readEditor();let err=initialError;const original=state.days[modalDate];state.days[modalDate]=entry;const d=dayInfo(modalDate);if(original)state.days[modalDate]=original;else delete state.days[modalDate];
+  if(entry.extraMinutes!=null&&entry.extraMinutes>d.worked)err='Доп. часы не могут превышать факт.';
+  if(entry.compUsedOverride!=null&&entry.compUsedOverride>d.shortfall)err='Использование отгула не может превышать недоработку ('+hoursFmt(d.shortfall)+').';
+  $('edit-preview').innerHTML=err?`<div style="color:#bb4750">${escapeHTML(err)}</div>`:`<div><span>Норма</span><b>${hoursFmt(d.effectivePlan)}</b></div><div><span>Факт без перерыва</span><b>${hoursFmt(d.worked)}</b></div><div><span>Доп. часы</span><b class="extra-text">${hoursFmt(d.extra)}</b></div><div><span>Начислено отгулов</span><b>${hoursFmt(d.compEarned)}</b></div><div><span>Использовано отгулов</span><b>${hoursFmt(d.compUsed)}</b></div><div><span>Основной баланс</span><b class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${signedFmt(d.change)}</b></div>`;
+ }
+ function saveDayEditor(){const {err,entry}=readEditor();if(err){toast(err);return}const original=state.days[modalDate];state.days[modalDate]=entry;const check=dayInfo(modalDate);if(original)state.days[modalDate]=original;else delete state.days[modalDate];
+  if(entry.extraMinutes!=null&&entry.extraMinutes>check.worked){toast('Доп. часы превышают факт');return}if(entry.compUsedOverride!=null&&entry.compUsedOverride>check.shortfall){toast('Использовано отгулов больше недоработки');return}
+  entry.manualLock=true;state.days[modalDate]=entry;save();closeModal();renderDashboard();toast('День сохранён');
+ }
+function closeModal(){modalDate=null;$('modal-back').classList.remove('show');document.body.style.overflow=''}
+$('close-modal').onclick=closeModal;$('modal-back').addEventListener('click',e=>{if(e.target===$('modal-back'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalDate)closeModal()});
+function renderSettings(){const w=$('weekday-fields');w.innerHTML=state.settings.week.map((n,i)=>`<div class="setting-row"><label for="week-${i}">${weekdays[i]}</label><input id="week-${i}" class="input mono" value="${hoursFmt(n)}" placeholder="00:00" aria-label="${weekdays[i]}"></div>`).join('');$('region').value=state.settings.region;$('break-shift1').value=state.settings.breakShift1??state.settings.breakMinutes;$('break-shift2').value=state.settings.breakShift2??state.settings.breakMinutes;$('break-threshold').value=state.settings.breakThreshold/60;$('start-balance').value=signedFmt(state.settings.startingBalance).replace('−','-');$('start-comp').value=hoursFmt(Number(state.settings.startCompBalance)||0);$('lunch-enabled').checked=state.settings.lunchEnabled!==false;$('lunch-daily').value=state.settings.lunchDaily??12;$('lunch-friday').value=state.settings.lunchFriday??60;$('alternate-shifts').checked=state.settings.alternatingShifts!==false;$('shift-anchor').value=state.settings.shiftAnchor;$('anchor-shift').value=String(state.settings.anchorShift);for(const n of [1,2]){ $('shift'+n+'-start').value=state.settings['shift'+n+'Start'];$('shift'+n+'-end').value=state.settings['shift'+n+'End']}renderShiftPreview();renderBreakSettings()}
+function renderBreakSettings(){
+ const b1=$('break-shift1').value.trim(),b2=$('break-shift2').value.trim();
+ $('break-mode-label').textContent=`${b1||'—'} / ${b2||'—'} мин`;
+ $('break-summary').textContent=`Первая смена: ${b1||'—'} мин · Вторая смена: ${b2||'—'} мин`;
+}
+for(const id of ['break-shift1','break-shift2']) $(id).addEventListener('input',()=>{$('break-save-indicator').textContent='Изменения ещё не сохранены';renderBreakSettings()});
+$('save-breaks').onclick=()=>{
+ // Сохраняем исключительно обеды — не затрагиваем несохранённые правки в других разделах.
+ const raw1=$('break-shift1').value.trim(),raw2=$('break-shift2').value.trim();
+ const b1=Number(raw1),b2=Number(raw2);
+ if(!raw1||!raw2||!Number.isInteger(b1)||!Number.isInteger(b2)||b1<0||b1>240||b2<0||b2>240){toast('Обед должен быть целым числом минут от 0 до 240');return}
+ const previous={breakMinutes:state.settings.breakMinutes,breakShift1:state.settings.breakShift1,breakShift2:state.settings.breakShift2};
+ state.settings.breakShift1=b1;state.settings.breakShift2=b2;state.settings.breakMinutes=b1;
+ if(!save()){Object.assign(state.settings,previous);return}
+ $('break-save-indicator').textContent='✓ Обеды обеих смен сохранены';renderBreakSettings();renderDashboard();toast('Обеды обеих смен сохранены');
+};
+function renderShiftPreview(){const date=$('shift-anchor').value||'2026-11-09',first=Number($('anchor-shift').value)===2?2:1,alt=$('alternate-shifts').checked;$('shift-mode-label').textContent=alt?'1-я / 2-я':'Постоянная';const monday=mondayUTC(date);const shortD=v=>new Date(v).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});$('shift-preview').innerHTML=[0,1].map(n=>`<div class="shift-step"><span>${n===0?'Неделя-ориентир':'Следующая неделя'}</span><strong>${alt&&n===1?3-first:first}-я смена</strong><span>${shortD(monday+n*604800000)} — ${shortD(monday+n*604800000+6*86400000)}</span></div>`).join('')}
+for(const id of ['alternate-shifts','shift-anchor','anchor-shift'])$(id).addEventListener('change',renderShiftPreview);
+function commitSettings(){const week=[];for(let i=0;i<7;i++){let n=parseHHMM($('week-'+i).value);if(n==null||n<0||n>1440){toast('Проверь часы в '+weekdays[i]);return false}week.push(n)}let b1=Number($('break-shift1').value),b2=Number($('break-shift2').value),th=Number($('break-threshold').value),start=parseHHMM($('start-balance').value.replace('−','-'));if(!$('break-shift1').value.trim()||!$('break-shift2').value.trim()||!Number.isInteger(b1)||b1<0||b1>240||!Number.isInteger(b2)||b2<0||b2>240||!Number.isFinite(th)||th<0||th>24||start===null){toast('Проверь настройки перерыва и начального баланса');return false}
+ const startComp=parseHHMM($('start-comp').value),lunchDaily=Number($('lunch-daily').value),lunchFriday=Number($('lunch-friday').value);
+  if(startComp==null||startComp<0||startComp>100000||!Number.isFinite(lunchDaily)||lunchDaily<0||lunchDaily>60||!Number.isFinite(lunchFriday)||lunchFriday<0||lunchFriday>180){toast('Проверь настройки отгулов и обеденных минут');return false}
+  const shiftValues={};for(const n of [1,2]){const a=$('shift'+n+'-start').value,b=$('shift'+n+'-end').value,ta=timeOfDay(a),tb=timeOfDay(b);if(ta==null||tb==null||ta===tb){toast('Проверь время '+n+'-й смены: начало и конец должны отличаться');return false}shiftValues['shift'+n+'Start']=a;shiftValues['shift'+n+'End']=b;const gross=(tb-ta+1440)%1440;if(gross<Math.max(...week)-240){toast('Проверь время '+n+'-й смены: слишком короткий интервал');return false}}
+ const anchor=$('shift-anchor').value;if(!/^\d{4}-\d{2}-\d{2}$/.test(anchor)||!Number.isFinite(dateFrom(anchor).getTime())){toast('Выбери дату недели-ориентира');return false}
+ state.settings={...state.settings,week,region:$('region').value,breakMinutes:b1,breakShift1:b1,breakShift2:b2,breakThreshold:Math.round(th*60),startingBalance:start,startCompBalance:startComp,lunchEnabled:$('lunch-enabled').checked,lunchDaily,lunchFriday,alternatingShifts:$('alternate-shifts').checked,shiftAnchor:anchor,anchorShift:Number($('anchor-shift').value)===2?2:1,...shiftValues};if(!save())return false;renderDashboard();renderShiftPreview();renderBreakSettings();$('break-save-indicator').textContent='✓ Обеды обеих смен сохранены';$('shift-save-indicator').textContent='✓ Смены и расписание сохранены';toast('Расписание и настройки сохранены');return true}
+$('save-settings').onclick=commitSettings;
+$('save-shifts').onclick=commitSettings;
+$('export-data').onclick=()=>{const payload={...state,exportedAt:new Date().toISOString(),app:'Мой табель'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`moy-tabel-backup-${dateKey(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Резервная копия скачана')};
+$('import-data').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.version!==1||!data.days||!data.settings||!data.geo||typeof data.days!=='object')throw Error('Неподходящий файл');if(!confirm('Заменить текущие данные содержимым резервной копии?'))return;state={version:1,days:data.days,calendarOverrides:{...clone(DEFAULT).calendarOverrides,...(data.calendarOverrides||{})},settings:{...clone(DEFAULT).settings,...data.settings},geo:{...clone(DEFAULT).geo,...data.geo}};save();stopGeo();renderSettings();renderGeo();renderDashboard();toast('Копия восстановлена')}catch(err){toast('Не удалось открыть копию: '+err.message)}finally{e.target.value=''}};
+$('erase-data').onclick=()=>{if(!confirm('Полностью удалить записи, настройки и координаты этого устройства?'))return;if(!confirm('Подтвердить удаление всех данных?'))return;stopGeo();state=clone(DEFAULT);save();renderSettings();renderGeo();renderDashboard();toast('Данные удалены')};
+ // Фото календаря: OCR — дополнительный инструмент, обязательная проверка перед применением.
+ let photoFile=null,photoObjectUrl=null,calendarDraft=[];
+ $('calendar-image').onchange=e=>{photoFile=e.target.files?.[0]||null;if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=photoFile?URL.createObjectURL(photoFile):null;const im=$('calendar-photo-preview');im.style.display=photoObjectUrl?'block':'none';if(photoObjectUrl)im.src=photoObjectUrl;$('calendar-ocr-status').textContent=photoFile?'Фотография выбрана: '+photoFile.name:'Выбери фотографию';};
+ function appendScript(src){return new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.onload=resolve;script.onerror=()=>reject(Error('Не удалось загрузить библиотеку распознавания. Проверь интернет.'));document.head.appendChild(script)})}
+ $('recognize-calendar').onclick=async()=>{if(!photoFile){toast('Сначала выбери фотографию');return}
+  $('recognize-calendar').disabled=true;const status=$('calendar-ocr-status');status.textContent='Загружаю распознавание…';try{
+   if(!window.Tesseract)await appendScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+   const res=await window.Tesseract.recognize(photoFile,'rus+eng',{logger:e=>{if(e.progress!=null)status.textContent='Распознавание: '+Math.round(e.progress*100)+'% · '+(e.status||'')}});
+   $('calendar-ocr-text').value=res.data.text||'';status.textContent='Текст распознан. Проверь даты и статусы, затем нажми «Разобрать текст».';parsePhotoCalendar();
+  }catch(e){status.textContent='Ошибка распознавания: '+e.message+' Можно вписать или вставить даты вручную.'}finally{$('recognize-calendar').disabled=false}
+ };
+ const rusMonths=['январ','феврал','март','апрел','май','июн','июл','август','сентябр','октябр','ноябр','декабр'];
+ function detectCalendarKind(t){const x=t.toLowerCase();if(/предпразднич|сокращ[её]н|короче на час|−1\s*ч|-1\s*ч/.test(x))return 'short';if(/праздник|празднич|нерабочий/.test(x))return 'holiday';if(/выходн|не работаем|отдых/.test(x))return 'off';if(/рабочий|работа[ею]м|смена/.test(x))return 'work';return null}
+ function parsePhotoCalendar(){const txt=$('calendar-ocr-text').value,lines=txt.split(/\r?\n|;/).map(x=>x.trim()).filter(Boolean);let found=[];
+  const yearMatch=txt.match(/\b20\d{2}\b/),year=yearMatch?Number(yearMatch[0]):viewY;
+  let month=viewM+1;for(const line of lines){const lower=line.toLowerCase();rusMonths.forEach((prefix,i)=>{if(new RegExp('\\b'+prefix+'[а-яё]*','i').test(lower)|| (i===4&&/\bмая\b/.test(lower)))month=i+1});const kind=detectCalendarKind(line);if(!kind)continue;
+   let date=null;const iso=line.match(/\b(20\d{2})[-./](\d{1,2})[-./](\d{1,2})\b/),ru=line.match(/\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b/),short=line.match(/(?:^|\s)(\d{1,2})(?:-го|\s+числа|\s+)(?=[а-яё]|[-—:]|$)/i);
+   if(iso)date=iso[1]+'-'+pad(+iso[2])+'-'+pad(+iso[3]);else if(ru)date=ru[3]+'-'+pad(+ru[2])+'-'+pad(+ru[1]);else if(short)date=year+'-'+pad(month)+'-'+pad(+short[1]);
+   if(!date||!isValidCalendarDate(date))continue;found.push({date,kind,text:line,checked:true})
+  }
+  const unique=new Map();for(const f of found)unique.set(f.date,f);calendarDraft=[...unique.values()].sort((a,b)=>a.date.localeCompare(b.date));renderCalendarDraft();$('calendar-ocr-status').textContent=calendarDraft.length?'Найдено '+calendarDraft.length+' дат. Проверь перед применением.':'Не удалось уверенно выделить даты. Можно добавить вручную. Цветные клетки без подписей не разбираются.';
+ }
+ function isValidCalendarDate(k){if(!/^20\d{2}-\d{2}-\d{2}$/.test(k))return false;return dateKey(dateFrom(k))===k}
+ function renderCalendarDraft(){const label={off:'Выходной',holiday:'Праздник',short:'Сокращённый на час',work:'Рабочий'};const el=$('calendar-import-preview');el.innerHTML=calendarDraft.map((x,i)=>`<label class="import-row"><input type="checkbox" data-import-check="${i}" ${x.checked?'checked':''}><span><strong>${escapeHTML(x.date)} · ${label[x.kind]||x.kind}</strong><small>${escapeHTML(x.text||'Вручную')} · текущая норма ${hoursFmt(baseline(x.date).plan)}</small></span></label>`).join('');el.querySelectorAll('[data-import-check]').forEach(e=>e.onchange=()=>calendarDraft[+e.dataset.importCheck].checked=e.checked);$('apply-calendar').disabled=!calendarDraft.length}
+ $('parse-calendar').onclick=parsePhotoCalendar;
+ $('calendar-manual-date').value=dateKey(new Date());$('calendar-manual-add').onclick=()=>{const date=$('calendar-manual-date').value,kind=$('calendar-manual-kind').value;if(!isValidCalendarDate(date)){toast('Выбери корректную дату');return}const i=calendarDraft.findIndex(v=>v.date===date);if(i>=0)calendarDraft.splice(i,1);calendarDraft.push({date,kind,checked:true,text:'Добавлено вручную'});calendarDraft.sort((a,b)=>a.date.localeCompare(b.date));renderCalendarDraft()};
+ $('apply-calendar').onclick=()=>{const chosen=calendarDraft.filter(d=>d.checked);if(!chosen.length){toast('Не выбрано ни одной даты');return}if(!confirm('Применить '+chosen.length+' проверенных правок производственного календаря?'))return;state.calendarOverrides??={};for(const x of chosen)state.calendarOverrides[x.date]={kind:x.kind};save();renderDashboard();toast('Применено '+chosen.length+' правок. Записи рабочих часов сохранены.')};
+ $('clear-calendar-overrides').onclick=()=>{const n=Object.keys(state.calendarOverrides||{}).length;if(!n){toast('Нет импортированных правок');return}if(!confirm('Удалить все '+n+' правок производственного календаря? Записи часов останутся.'))return;state.calendarOverrides={};save();renderDashboard();toast('Правки календаря очищены')};
+// Геозона: при открытой странице (не фоновый геофенс iOS) + защита от скачков GPS.
+function rad(x){return x*Math.PI/180}
+function distance(lat1,lng1,lat2,lng2){const R=6371000,a=rad(lat2-lat1),b=rad(lng2-lng1);const v=Math.sin(a/2)**2+Math.cos(rad(lat1))*Math.cos(rad(lat2))*Math.sin(b/2)**2;return 2*R*Math.asin(Math.min(1,Math.sqrt(v)))}
+let geoMap=null,geoMapAssets=null,geoMapLayer=null,geoDraftPoints=[],geoMapClickMode='center';
+function parseGeoPoints(text){
+ const lines=String(text||'').trim().split(/\r?\n/).filter(x=>x.trim());if(!lines.length)return [];
+ const points=[];for(const line of lines){const m=line.trim().match(/^([+-]?\d+(?:\.\d+)?)\s*[,;\s]\s*([+-]?\d+(?:\.\d+)?)$/);if(!m)return null;const lat=Number(m[1]),lng=Number(m[2]);if(Math.abs(lat)>90||Math.abs(lng)>180)return null;points.push([lat,lng]);}
+ return points.length<=60?points:null;
+}
+function pointsText(points){return (points||[]).map(x=>x.map(y=>Number(y).toFixed(6)).join(', ')).join('\n')}
+function renderGeo(){const g=state.geo;
+ $('geo-lat').value=g.lat??'';$('geo-lng').value=g.lng??'';$('geo-radius').value=g.radius??180;$('geo-accuracy').value=g.accuracy??100;
+ $('geo-mode').value=g.mode==='polygon'?'polygon':'radius';geoDraftPoints=Array.isArray(g.polygon)?g.polygon.map(p=>[Number(p[0]),Number(p[1])]):[];
+ $('geo-points').value=pointsText(geoDraftPoints);setGeoModeUI();
+ $('geo-config-badge').textContent=g.lat==null?'Не задано':g.mode==='polygon'?'Контур сохранён':'Круг сохранён';
+ $('geo-state').textContent=geoWatch===null?'Выключена':geoInside===null?'Ожидание GPS':geoInside?'На работе':'Вне работы';
+ $('geo-toggle').textContent=geoWatch===null?'▶ Включить GPS':'■ Остановить GPS';
+ $('test-state').textContent=geoLastEvent||'Нет активного посещения';
+ redrawGeoMap();
+}
+function setGeoModeUI(){const poly=$('geo-mode').value==='polygon';$('geo-polygon-field').hidden=!poly;$('geo-radius').closest('.field').hidden=poly;
+ geoMapClickMode=poly?'polygon':'center';$('geo-map-point').textContent=poly?'✚ Добавлять точки':'⌖ Выбрать центр';
+ $('geo-map-status').textContent=poly?'Контур: нажимай по карте, чтобы обвести территорию (минимум 3 вершины). Затем нажми «Сохранить границу».':'Круг: нажми на карте для установки центра, задай радиус и сохрани границу.';
+ redrawGeoMap();}
+function mapCenter(){const lat=Number($('geo-lat').value),lng=Number($('geo-lng').value);if($('geo-lat').value&&$('geo-lng').value&&Math.abs(lat)<=90&&Math.abs(lng)<=180)return [lat,lng];return [55.79,49.12]}
+function ensureGeoMap(){if(geoMap)return;const div=$('geo-map');if(geoMapAssets)return;
+ geoMapAssets=new Promise((resolve,reject)=>{
+  const timeout=setTimeout(()=>reject(Error('Карта недоступна')),8000);
+  const ok=()=>{clearTimeout(timeout);resolve()},fail=()=>{clearTimeout(timeout);reject(Error('Карта недоступна'))};
+  if(window.L){ok();return}
+  const link=document.createElement('link');link.rel='stylesheet';link.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(link);
+  const script=document.createElement('script');script.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';script.onload=ok;script.onerror=fail;document.head.appendChild(script)
+ }).then(()=>{
+  const c=mapCenter();div.innerHTML='';geoMap=L.map(div,{scrollWheelZoom:false}).setView(c,16);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap contributors'}).addTo(geoMap);
+  geoMapLayer=L.layerGroup().addTo(geoMap);
+  geoMap.on('click',e=>{
+    const lat=+e.latlng.lat.toFixed(6),lng=+e.latlng.lng.toFixed(6);
+    if(geoMapClickMode==='polygon'&&$('geo-mode').value==='polygon'){
+      if(geoDraftPoints.length>=60){toast('Максимум 60 точек');return}
+      geoDraftPoints.push([lat,lng]);$('geo-points').value=pointsText(geoDraftPoints);
+      $('geo-map-status').textContent='Точек: '+geoDraftPoints.length+(geoDraftPoints.length>=3?' · можно сохранять':' · нужно минимум три');
+    }else{$('geo-lat').value=lat;$('geo-lng').value=lng;$('geo-map-status').textContent='Центр установлен: '+lat+', '+lng+'. Нажми «Сохранить границу».';}
+    redrawGeoMap();
+  });
+  setTimeout(()=>geoMap.invalidateSize(),150);redrawGeoMap();
+ }).catch(e=>{geoMapAssets=null;div.innerHTML='<div class="map-placeholder">Карта недоступна без интернета<small>Введи координаты и радиус либо вершины контура ниже. Сохранение работает и без карты.</small></div>';});
+}
+function redrawGeoMap(){if(!geoMap||!geoMapLayer)return;geoMapLayer.clearLayers();const L=window.L;const center=mapCenter();const poly=$('geo-mode').value==='polygon';
+ if(poly){const pts=parseGeoPoints($('geo-points').value);if(pts&&pts.length){pts.forEach((p,i)=>L.circleMarker(p,{radius:6,weight:2,color:'#355fe5',fillColor:'#fff',fillOpacity:1}).bindTooltip('Точка '+(i+1)).addTo(geoMapLayer));
+  if(pts.length>=3)L.polygon(pts,{color:'#3564ee',weight:3,fillOpacity:.14}).addTo(geoMapLayer);else if(pts.length>1)L.polyline(pts,{color:'#3564ee',weight:3}).addTo(geoMapLayer);
+ }}else{const r=Number($('geo-radius').value)||180;L.circle(center,{radius:r,color:'#3564ee',weight:3,fillColor:'#3564ee',fillOpacity:.13}).addTo(geoMapLayer);L.circleMarker(center,{radius:6,color:'#284caa',fillColor:'#fff',fillOpacity:1}).addTo(geoMapLayer)}
+}
+$('geo-mode').onchange=()=>{setGeoModeUI();if(geoMap)setTimeout(()=>geoMap.invalidateSize(),40)};
+$('geo-map-point').onclick=()=>{if($('geo-mode').value==='polygon'){geoMapClickMode=geoMapClickMode==='center'?'polygon':'center';$('geo-map-point').textContent=geoMapClickMode==='polygon'?'✚ Добавлять точки':'⌖ Выбирается центр';$('geo-map-status').textContent=geoMapClickMode==='polygon'?'Нажимай на карту — новые точки попадут в контур.':'Нажми на карту, чтобы выбрать точку центра.';}else{geoMapClickMode='center';$('geo-map-status').textContent='Нажми на карте, чтобы переместить центр круга.'}};
+$('geo-clear-points').onclick=()=>{if($('geo-mode').value==='polygon'){geoDraftPoints=[];$('geo-points').value='';redrawGeoMap();$('geo-map-status').textContent='Контур очищен. Поставь минимум три точки.';}else{toast('Для круга измени центр или радиус')}};
+$('geo-points').addEventListener('input',()=>{const pts=parseGeoPoints($('geo-points').value);if(pts)geoDraftPoints=pts;redrawGeoMap()});
+for(const id of ['geo-lat','geo-lng','geo-radius'])$(id).addEventListener('input',redrawGeoMap);
+function readGeo(){let lat=Number($('geo-lat').value),lng=Number($('geo-lng').value),radius=Number($('geo-radius').value),accuracy=Number($('geo-accuracy').value),mode=$('geo-mode').value,polygon=[];
+ if(mode==='polygon'){
+  polygon=parseGeoPoints($('geo-points').value);
+  if(!polygon||polygon.length<3){toast('Контур должен содержать минимум три корректные точки');return null}
+  lat=polygon.reduce((a,p)=>a+p[0],0)/polygon.length;lng=polygon.reduce((a,p)=>a+p[1],0)/polygon.length;
+ }else if(!$('geo-lat').value||!$('geo-lng').value||!Number.isFinite(lat)||Math.abs(lat)>90||!Number.isFinite(lng)||Math.abs(lng)>180){toast('Укажи координаты центра');return null}
+ if(!Number.isFinite(radius)||radius<50||radius>1000||!Number.isFinite(accuracy)||accuracy<20||accuracy>400){toast('Проверь радиус 50–1000 м и погрешность 20–400 м');return null}
+ return {lat:+lat.toFixed(6),lng:+lng.toFixed(6),radius,accuracy,mode,polygon}
+}
+$('save-geo').onclick=()=>{const g=readGeo();if(!g)return;state.geo=g;if(!save())return;stopGeo();renderGeo();if(geoMap){geoMap.setView([g.lat,g.lng],17);redrawGeoMap()}toast('Граница геозоны сохранена')};
+$('use-my-location').onclick=()=>{if(!navigator.geolocation){toast('Геолокация недоступна');return}if(!window.isSecureContext){toast('Для GPS открой приложение через HTTPS');return}toast('Определяю местоположение…');navigator.geolocation.getCurrentPosition(pos=>{const c=pos.coords;$('geo-lat').value=+c.latitude.toFixed(6);$('geo-lng').value=+c.longitude.toFixed(6);if(geoMap)geoMap.setView([c.latitude,c.longitude],17);redrawGeoMap();toast('Координаты подставлены. Сохрани границу.')},e=>toast('GPS: '+e.message),{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+function geoOpenMaps(provider){const [lat,lng]=mapCenter();if(!$('geo-lat').value&&$('geo-mode').value!=='polygon'){toast('Сначала укажи центр');return}
+ const url=provider==='yandex'?`https://yandex.ru/maps/?ll=${lng}%2C${lat}&z=17&l=map`:`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(lat+','+lng)}`;window.open(url,'_blank','noopener,noreferrer')}
+$('geo-yandex').onclick=()=>geoOpenMaps('yandex');$('geo-google').onclick=()=>geoOpenMaps('google');
+function insidePolygon(lat,lng,points){let inside=false;for(let i=0,j=points.length-1;i<points.length;j=i++){
+ const xi=points[i][1],yi=points[i][0],xj=points[j][1],yj=points[j][0];
+ if(((yi>lat)!==(yj>lat))&&(lng<(xj-xi)*(lat-yi)/(yj-yi)+xi))inside=!inside;
+ }return inside;}
+function distanceToPolygonBoundary(lat,lng,points){const R=6371000,co=Math.cos(rad(lat));const toXY=p=>[(p[1]-lng)*rad(1)*R*co,(p[0]-lat)*rad(1)*R];let closest=Infinity;
+ for(let i=0;i<points.length;i++){const a=toXY(points[i]),b=toXY(points[(i+1)%points.length]);const dx=b[0]-a[0],dy=b[1]-a[1];let t=dx*dx+dy*dy?Math.max(0,Math.min(1,-(a[0]*dx+a[1]*dy)/(dx*dx+dy*dy))):0;closest=Math.min(closest,Math.hypot(a[0]+t*dx,a[1]+t*dy));}return closest;
+}
+function geoEvaluate(c,g){if(g.mode==='polygon'&&Array.isArray(g.polygon)&&g.polygon.length>=3){const inside=insidePolygon(c.latitude,c.longitude,g.polygon);return {inside,edge:distanceToPolygonBoundary(c.latitude,c.longitude,g.polygon),message:inside?'Внутри контура':'За контуром'}}
+ const d=distance(c.latitude,c.longitude,g.lat,g.lng);return {inside:d<=g.radius,edge:Math.abs(d-g.radius),message:`${d<=g.radius?'Внутри круга':'За кругом'} (до центра ${Math.round(d)} м, радиус ${g.radius} м)`}}
+function setGeoReadout(s,type=''){const el=$('geo-readout');el.textContent=s;el.className='readout'+(type?' '+type:'')}
+$('geo-check').onclick=()=>{if(!navigator.geolocation||!window.isSecureContext){setGeoReadout('GPS доступен только при разрешении пользователя и открытии по HTTPS. Тестовые кнопки работают без GPS.','error');return}if(state.geo.lat==null){toast('Сначала сохрани границу');return}
+ navigator.geolocation.getCurrentPosition(p=>{const c=p.coords,r=geoEvaluate(c,state.geo);setGeoReadout(`${r.message}. До границы ${Math.round(r.edge)} м, погрешность ±${Math.round(c.accuracy)} м.${r.edge<c.accuracy?' Граница определяется неуверенно.':''}`,'success')},err=>setGeoReadout('Ошибка GPS: '+err.message,'error'),{enableHighAccuracy:true,timeout:20000,maximumAge:0})};
+function maybeAutoTransition(inside,kind){const today=dateKey(new Date()),t=new Date(),tm=pad(t.getHours())+':'+pad(t.getMinutes());let k=today,entry=state.days[k];if(!inside){const keys=Object.keys(state.days).filter(key=>{const age=(t-dateFrom(key))/86400000;return age>-0.5&&age<1.7}).sort().reverse();const openKey=keys.find(key=>state.days[key]?.sessions?.some(s=>s.start&&!s.end));if(openKey){k=openKey;entry=state.days[k]}}
+ if(entry?.manualLock||entry?.workedOverride!=null){geoLastEvent=`Ручная запись за ${k} не изменена. Исправь интервалы в календаре.`;renderGeo();return}
+ let ne=entry||{kind:'default',planOverride:null,breakOverride:null,workedOverride:null,sessions:[],absenceKind:'debt',confirmed:true,note:''};if(!Array.isArray(ne.sessions))ne.sessions=[];
+ if(inside){if(Object.entries(state.days).some(([key,v])=>{const age=(t-dateFrom(key))/86400000;return age>-0.5&&age<1.7&&v?.sessions?.some(s=>s.start&&!s.end)})){geoLastEvent='Смена уже открыта. Сначала отметь уход.';renderGeo();return}ne.sessions.push({start:tm,end:'',source:kind})}else{
+  const s=[...ne.sessions].reverse().find(x=>x.start&&!x.end);if(!s){geoLastEvent='Нет открытой смены. Отметь приход или добавь интервал вручную.';renderGeo();return}s.end=tm;
+ }
+ ne.confirmed=true;state.days[k]=ne;save();geoLastEvent=`${inside?'Приход':'Уход'} отмечен: ${tm} (${kind==='gps'?'GPS':'тест'})`;renderGeo();selected=k;viewY=dateFrom(k).getFullYear();viewM=dateFrom(k).getMonth();renderDashboard();toast(geoLastEvent)
+}
+$('simulate-in').onclick=()=>maybeAutoTransition(true,'test');$('simulate-out').onclick=()=>maybeAutoTransition(false,'test');
+function gpsFix(pos){const c=pos.coords;if(state.geo.lat==null)return;
+ const r=geoEvaluate(c,state.geo);geoLastPoint={distance:r.edge,accuracy:c.accuracy};
+ if(c.accuracy>state.geo.accuracy){setGeoReadout(`GPS неточен: ±${Math.round(c.accuracy)} м (максимум ±${state.geo.accuracy} м). Отметка не меняется.`);return}
+ const margin=Math.max(15,Math.round(c.accuracy*.65));const target=r.edge<=margin?null:r.inside;
+ setGeoReadout(`${r.message}. До границы ${Math.round(r.edge)} м, погрешность ±${Math.round(c.accuracy)} м. ${target===null?'Слишком близко к границе — без отметки.':target?'В пределах рабочей зоны.':'Вне рабочей зоны.'}`,'success');
+ if(target===null){geoCandidate=null;return}if(geoInside===target){geoCandidate=null;return}
+ if(geoCandidate!==target){geoCandidate=target;geoCandidateSince=Date.now();return}
+ if(Date.now()-geoCandidateSince<10000)return;geoInside=target;geoCandidate=null;maybeAutoTransition(target,'gps');renderGeo();}
+
+function stopGeo(){if(geoWatch!==null){try{navigator.geolocation.clearWatch(geoWatch)}catch(e){}geoWatch=null}geoInside=null;geoCandidate=null;renderGeo()}
+$('geo-toggle').onclick=()=>{if(geoWatch!==null){stopGeo();toast('GPS-отслеживание остановлено');return}if(!window.isSecureContext||!navigator.geolocation){setGeoReadout('GPS недоступен в локальном файле / без HTTPS. Тестовые кнопки работают.','error');return}if(state.geo.lat==null){toast('Сначала сохрани геозону');return}
+ geoInside=null;geoCandidate=null;try{geoWatch=navigator.geolocation.watchPosition(gpsFix,e=>{setGeoReadout('Ошибка геолокации: '+e.message,'error');if(e.code===1)stopGeo()},{enableHighAccuracy:true,maximumAge:3000,timeout:25000});renderGeo();setGeoReadout('Ожидаю определение местоположения. Для отметки нужны два стабильных измерения минимум через 10 секунд.')}catch(e){setGeoReadout('Не удалось запустить GPS: '+e.message,'error')}};
+window.addEventListener('beforeunload',()=>{if(geoWatch!==null)navigator.geolocation.clearWatch(geoWatch)});
+renderSettings();renderDashboard();renderGeo();try{const check='moy-tabel-storage-test';localStorage.setItem(check,'1');localStorage.removeItem(check)}catch(e){$('storage-status').textContent='⚠ Браузер не разрешает постоянное хранение: делай резервную копию JSON.'}
+setInterval(()=>{if($('view-dashboard').classList.contains('active') && Object.entries(state.days).some(([k,d])=>k===dateKey(new Date()) && d?.sessions?.some(s=>s.start&&!s.end)))renderDashboard()},60000);
+})();
+</script>
+<script>
+(() => {
+  const status = document.getElementById('pwa-status');
+  const persist = document.getElementById('pwa-persist');
+  if (!window.isSecureContext || !('serviceWorker' in navigator)) {
+    status.textContent = 'Для установки и офлайн-режима открой приложение по HTTPS (не из файлов).';
+    return;
+  }
+  const showReady = () => { status.textContent = 'Офлайн-режим готов: табель работает без интернета. Карта и распознавание фото требуют сети.'; };
+  navigator.serviceWorker.register('./sw.js', {scope:'./'}).then(async registration => {
+    await navigator.serviceWorker.ready;
+    showReady();
+    registration.update().catch(() => {});
+  }).catch(() => {status.textContent = 'Офлайн-режим пока недоступен. Открой страницу с интернетом и попробуй снова.';});
+  if (navigator.storage && typeof navigator.storage.persist === 'function') {
+    navigator.storage.persisted().then(saved => {persist.hidden = saved;}).catch(() => {persist.hidden = false;});
+    persist.addEventListener('click', async () => {
+      try { const saved = await navigator.storage.persist();
+        persist.textContent = saved ? 'Постоянное хранение разрешено' : 'Браузер не гарантирует хранение — делай копии JSON';
+        persist.disabled = true;
+      } catch(e) {persist.textContent = 'Не удалось получить разрешение — делай копии JSON';}
+    });
+  }
+})();
+</script>
+</body>
+</html>
