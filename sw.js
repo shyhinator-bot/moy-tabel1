@@ -1,5 +1,5 @@
 // Bump CACHE_VERSION with each published release.
-const CACHE_VERSION = 'moy-tabel-pwa-5.1.1';
+const CACHE_VERSION = 'moy-tabel-pwa-6.1.0';
 const SCOPE = self.registration.scope;
 const CACHE = CACHE_VERSION + ':' + SCOPE;
 const url = path => new URL(path, SCOPE).href;

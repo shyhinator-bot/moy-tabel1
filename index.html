@@ -52,6 +52,42 @@
 .geo-map .leaflet-container{font-family:inherit}.geo-map .leaflet-control-attribution{font-size:9px}
 [hidden]{display:none!important}
 @media(max-width:480px){.balance-strip{gap:4px}.balance-item{padding:9px 4px}.balance-item>span{font-size:9px;letter-spacing:-.2px}.balance-item strong{font-size:15px;letter-spacing:-.7px}.compact-summary{padding:14px 11px!important}.accordion-content{padding:15px 15px 17px}.setting-accordion>.accordion-summary{padding:14px 15px}.geo-map{height:270px}}
+/* v6 editor: main information first, other parameters fold away */
+.overtime-total-breakdown{margin-top:8px;color:#c5d5f7;font-size:11px;line-height:1.4}
+.overtime-metric-sub{display:block;font-size:10px;line-height:1.4;margin-top:3px}
+.edit-main-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.edit-main-head strong{font-size:15px;color:#26385e}
+.edit-shift-hint{background:#f2f6ff;padding:11px 12px;border-radius:12px;color:#4f6795;font-size:12px;line-height:1.45;margin:10px 0 15px}
+.edit-fold{border:1px solid #e8ecf5;border-radius:13px;margin:9px 0;overflow:hidden;background:#fff}
+.edit-fold>summary{list-style:none;display:flex;align-items:center;gap:9px;min-height:50px;padding:12px 13px;font-size:14px;font-weight:750;color:#354b72;cursor:pointer}
+.edit-fold>summary::-webkit-details-marker{display:none}
+.edit-fold>summary::marker{content:''}
+.edit-fold>summary>span{flex:1}
+.edit-fold>summary::after{content:'⌄';font-size:22px;color:#667ca4;transform:rotate(0deg);transition:transform .15s}
+.edit-fold[open]>summary::after{transform:rotate(180deg)}
+.edit-fold-body{padding:14px 13px 10px;border-top:1px solid #ebeff7}
+.edit-fold-body .help{margin:0 0 12px}
+.edit-fold-body .field:last-child{margin-bottom:2px}
+.edit-main-preview{margin:14px 0 4px!important;padding:12px 13px!important}
+.edit-main-preview>div{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.edit-main-preview>div+div{border-top:1px solid #e4e9f4;padding-top:7px}
+.edit-main-preview>div:first-child{margin-top:0}
+.edit-main-preview b{font-size:14px}
+.edit-actions{position:sticky;bottom:-24px;z-index:3;padding:12px 0;background:#fff;margin-top:7px;border-top:1px solid #eff2f8}
+@media(max-width:480px){.edit-actions{bottom:calc(-1 * (18px + env(safe-area-inset-bottom)));padding-bottom:calc(18px + env(safe-area-inset-bottom))}}
+
+/* v6.1 — additional work journal, compact and mobile-first */
+.work-list{display:flex;flex-direction:column;gap:11px}
+.work-entry{border:1px solid #e8edf6;border-radius:15px;background:#fafbfe;padding:14px}
+.work-entry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:8px}
+.work-entry time{display:inline-block;font-size:11px;font-weight:750;color:#6380ad;background:#eaf1ff;padding:5px 8px;border-radius:8px;margin-bottom:8px}
+.work-entry h3{margin:0;color:#213451;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.work-entry p{margin:8px 0 0;font-size:13px;color:#62718a;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+.work-actions{display:flex;flex-shrink:0;gap:5px}
+.work-actions button{border:0;background:#e9eef8;color:#37537d;border-radius:9px;padding:8px 10px;min-height:37px;font-size:12px;font-weight:700}
+.work-actions button[data-work-action="delete"]{background:#ffedef;color:#a84656}
+#works-form .btnrow{margin-top:5px}
+@media(max-width:480px){.work-entry{padding:12px}.work-actions button{padding:7px 8px}.mobile-nav button{min-width:0;flex:1;padding:2px 1px;font-size:9px;white-space:nowrap}.mobile-nav{gap:2px}}
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-180.png">
@@ -59,26 +95,26 @@
 </head>
 <body>
 <div class="app">
-<header class="masthead"><div class="brand"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18m-13 5 2 2 5-5"/></svg></div><div><h1>Мой табель</h1><p>Твой рабочий день — под контролем</p></div></div><span class="pill"><i></i> v5.1 · PWA</span></header>
-<nav class="topnav" aria-label="Разделы"><button class="navbtn active" data-tab="dashboard">Обзор</button><button class="navbtn" data-tab="geo">Геозона</button><button class="navbtn" data-tab="settings">Настройки</button></nav>
+<header class="masthead"><div class="brand"><div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4M17 3v4M3 10h18m-13 5 2 2 5-5"/></svg></div><div><h1>Мой табель</h1><p>Твой рабочий день — под контролем</p></div></div><span class="pill"><i></i> v6.1 · PWA</span></header>
+<nav class="topnav" aria-label="Разделы"><button class="navbtn active" data-tab="dashboard">Обзор</button><button class="navbtn" data-tab="geo">Геозона</button><button class="navbtn" data-tab="settings">Настройки</button><button class="navbtn" data-tab="works">Доп. работы</button></nav>
 <main>
 <section id="view-dashboard" class="view active"><div id="calendar-notice"></div><div class="dashboard-grid"><div>
   <article class="card summary-top compact-summary"><div class="eyebrow">Мои часы · общий итог</div>
     <div class="balance-strip" role="group" aria-label="Балансы часов">
       <div class="balance-item primary"><span>Баланс</span><strong id="total-balance">+0:00</strong></div>
-      <div class="balance-item"><span>Доп. часы</span><strong id="extra-total">0:00</strong></div>
+      <div class="balance-item" title="Сверхурочные часы учитываются отдельно от основного баланса"><span>Сверхурочно</span><strong id="extra-total">0:00</strong></div>
       <div class="balance-item"><span>Отгулы</span><strong id="comp-balance">0:00</strong></div>
       <div class="balance-item"><span>Обед · неделя</span><strong id="lunch-balance">0:00</strong></div>
     </div>
-    <div class="balance-meta"><span id="balance-caption">По подтверждённым дням</span><span id="balance-hint">Нет записей</span></div>
+    <div class="balance-meta"><span id="balance-caption">По подтверждённым дням</span><span id="balance-hint">Нет записей</span></div><div class="overtime-total-breakdown" id="overtime-breakdown" aria-live="polite">В будни 0:00 · В выходные и праздники 0:00</div>
     <span class="sr-only" id="comp-hint"></span><span class="sr-only" id="lunch-hint"></span>
-  </article><div class="summary-metrics"><div class="metric"><span>Норма месяца</span><b id="month-norm">—</b></div><div class="metric"><span>Факт всего</span><b id="month-worked">—</b></div><div class="metric"><span>Баланс месяца</span><b id="month-balance">—</b></div><div class="metric"><span>Доп. за месяц</span><b id="month-extra" class="extra-text">—</b></div></div>
-  <p class="info-line">ⓘ &nbsp; Баланс — только по записанным дням. Дополнительные часы и банк отгулов считаются отдельно; использованный отгул не образует долг. Обеденные минуты справочные: они не прибавляются к переработкам.</p>
+  </article><div class="summary-metrics"><div class="metric"><span>Норма месяца</span><b id="month-norm">—</b></div><div class="metric"><span>Факт всего</span><b id="month-worked">—</b></div><div class="metric"><span>Баланс месяца</span><b id="month-balance">—</b></div><div class="metric"><span>Сверхурочно за месяц</span><b id="month-extra" class="extra-text">—</b><small id="month-overtime-split" class="muted overtime-metric-sub">Будни 0:00 · выходные 0:00</small></div></div>
+  <p class="info-line">ⓘ &nbsp; Баланс — только по записанным дням. Сверхурочные в будни и в выходные показаны отдельно. Выделенные сверхурочные не входят в основной баланс; использованный отгул не образует долг. Обеденные минуты справочные: они не прибавляются к переработкам.</p>
   <article class="card"><div class="sectiontitle"><h2>Выбранный день</h2><span class="label-chip" id="day-badge">—</span></div><div id="selected-summary" class="selected-card"></div></article>
   <article class="card"><div class="sectiontitle"><h2>Последние записи</h2><span class="small muted" id="record-count">0</span></div><div id="recent-list" class="list"></div></article>
 </div><div>
-  <article class="card"><div class="calendar-header"><button class="icon-btn" title="Предыдущий месяц" id="prev-month">‹</button><div class="month-name" id="month-title">—</div><div class="month-actions"><button class="icon-btn" title="Текущий месяц" id="go-today" style="font-size:13px;font-weight:800">◉</button><button class="icon-btn" title="Следующий месяц" id="next-month">›</button></div></div><div class="calendar" id="calendar"></div><div class="legend"><span><i class="legend-dot positive"></i>Плюс</span><span><i class="legend-dot negative"></i>Минус</span><span><i class="legend-dot holiday"></i>Праздник</span><span><i class="legend-dot exempt"></i>Отпуск</span><span><i class="legend-dot extra-work"></i>Доп. часы</span><span><i class="legend-dot comp-dot"></i>Отгул</span><span><i class="legend-dot unknown"></i>Без записи</span></div></article>
-  <article class="card"><div class="sectiontitle"><h2>Как пользоваться</h2></div><div class="notes">Выбери дату → «Изменить день». Можно подставить время своей 1-й или 2-й смены, исправить его, указать отгул за счёт накопленных часов, праздник или выходной. При нулевой норме время автоматически становится дополнительным и может пополнить банк отгулов. Во вкладке «Геозона» можно нарисовать границу на карте и проверить приход/уход при открытом приложении.</div></article>
+  <article class="card"><div class="calendar-header"><button class="icon-btn" title="Предыдущий месяц" id="prev-month">‹</button><div class="month-name" id="month-title">—</div><div class="month-actions"><button class="icon-btn" title="Текущий месяц" id="go-today" style="font-size:13px;font-weight:800">◉</button><button class="icon-btn" title="Следующий месяц" id="next-month">›</button></div></div><div class="calendar" id="calendar"></div><div class="legend"><span><i class="legend-dot positive"></i>Плюс</span><span><i class="legend-dot negative"></i>Минус</span><span><i class="legend-dot holiday"></i>Праздник</span><span><i class="legend-dot exempt"></i>Отпуск</span><span><i class="legend-dot extra-work"></i>Сверхурочно</span><span><i class="legend-dot comp-dot"></i>Отгул</span><span><i class="legend-dot unknown"></i>Без записи</span></div></article>
+  <article class="card"><div class="sectiontitle"><h2>Как пользоваться</h2></div><div class="notes">Выбери дату → «Изменить день». Можно подставить время своей 1-й или 2-й смены, исправить его, указать отгул за счёт накопленных часов, праздник или выходной. При нулевой норме всё отработанное время автоматически становится сверхурочным и может пополнить банк отгулов. Во вкладке «Геозона» можно нарисовать границу на карте и проверить приход/уход при открытом приложении.</div></article>
 </div></div></section>
 <section id="view-geo" class="view"><div class="pageheader"><h2>Геозона работы</h2><p>Фиксация начала и окончания смены по местоположению телефона.</p></div><div class="two-cols"><div>
   <article class="card"><div class="sectiontitle"><h2>Место работы</h2><span class="label-chip" id="geo-config-badge">Не задано</span></div><div class="field"><label for="geo-mode">Тип границы</label><select id="geo-mode"><option value="radius">Круг · центр и радиус</option><option value="polygon">Контур · точки по периметру</option></select></div>
@@ -144,12 +180,31 @@
   <div class="btnrow" style="margin-top:10px"><button class="btn" id="apply-calendar" disabled>Применить проверенные даты</button><button class="btn danger" id="clear-calendar-overrides">Очистить правки</button></div>
   <p class="small muted">Импорт изменяет нормы по датам, но не стирает ручные записи о фактически отработанных часах. Перед массовыми изменениями сделай резервную копию.</p>
   </div></details>
-  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Резервная копия</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content"><p class="small muted">Записи и настройки (включая время двух смен и чередование) сохраняются в браузере на этом устройстве. При очистке данных браузера, смене адреса приложения или открытии как отдельного файла сохранение может быть ненадёжным. Чтобы не потерять табель, делай резервную копию JSON.</p><div class="btnrow"><button class="btn secondary" id="export-data">↓ Скачать JSON</button><button class="btn ghost" id="import-data">↑ Загрузить JSON</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><div class="sectionsep"></div><button class="btn danger full" id="erase-data">Удалить все записи</button></div></details>
+  <details class="card setting-accordion"><summary class="accordion-summary"><span class="accordion-label">Резервная копия</span><span class="chevron" aria-hidden="true">⌄</span></summary><div class="accordion-content"><p class="small muted">Записи, дополнительные работы и настройки (включая время двух смен и чередование) сохраняются в браузере на этом устройстве. При очистке данных браузера, смене адреса приложения или открытии как отдельного файла сохранение может быть ненадёжным. Чтобы не потерять табель, делай резервную копию JSON.</p><div class="btnrow"><button class="btn secondary" id="export-data">↓ Скачать JSON</button><button class="btn ghost" id="import-data">↑ Загрузить JSON</button></div><input id="import-file" type="file" accept=".json,application/json" hidden><div class="sectionsep"></div><button class="btn danger full" id="erase-data">Удалить все записи</button></div></details>
 </div></div></section>
+<section id="view-works" class="view" aria-labelledby="works-title">
+ <div class="pageheader"><h2 id="works-title">Дополнительные работы</h2><p>Личный журнал выполненных задач. Эти записи не влияют на баланс часов и сверхурочные.</p></div>
+ <div class="two-cols works-layout">
+   <div><article class="card" id="works-editor-card">
+     <div class="sectiontitle"><h2 id="works-form-heading">Новая запись</h2><span class="label-chip" id="works-form-status">Запись в журнал</span></div>
+     <form id="works-form" autocomplete="off">
+       <div class="field"><label for="work-date">Дата выполнения</label><input id="work-date" name="work-date" class="input" type="date" required></div>
+       <div class="field"><label for="work-name">Наименование работы</label><input id="work-name" name="work-name" class="input" type="text" placeholder="Например, ремонт агрегата" maxlength="160" required></div>
+       <div class="field"><label for="work-description">Описание</label><textarea id="work-description" name="work-description" rows="5" maxlength="5000" placeholder="Что делал, какие задачи выполнил, важные детали…"></textarea></div>
+       <div class="btnrow"><button id="work-save" class="btn" type="submit">+ Добавить запись</button><button id="work-cancel" class="btn ghost" type="button" hidden>Отмена</button></div>
+     </form>
+     <p class="small muted" style="margin-bottom:0">Журнал сохраняется вместе с табелем и входит в резервную копию JSON.</p>
+   </article></div>
+   <div><article class="card">
+     <div class="sectiontitle"><h2>История работ</h2><span class="label-chip" id="work-count">0 записей</span></div>
+     <div id="work-list" class="work-list" aria-live="polite"></div>
+   </article></div>
+ </div>
+</section>
 </main>
-<footer class="footer">Мой табель · v5.1 PWA · без сервера · только на устройстве<br>Не официальный табель работодателя и не система расчёта зарплаты.<style>.pwa-info{margin-top:10px;color:#687b96;font-size:12px;line-height:1.5;text-align:center}.pwa-info button{font-size:12px;min-height:36px;margin:8px auto 0;display:block}.pwa-info button[hidden]{display:none}</style><div class="pwa-info" id="pwa-info"><span id="pwa-status" role="status">Проверка офлайн-режима…</span><button class="btn secondary" id="pwa-persist" hidden>Запросить постоянное хранение</button></div></footer>
+<footer class="footer">Мой табель · v6.1 PWA · без сервера · только на устройстве<br>Не официальный табель работодателя и не система расчёта зарплаты.<style>.pwa-info{margin-top:10px;color:#687b96;font-size:12px;line-height:1.5;text-align:center}.pwa-info button{font-size:12px;min-height:36px;margin:8px auto 0;display:block}.pwa-info button[hidden]{display:none}</style><div class="pwa-info" id="pwa-info"><span id="pwa-status" role="status">Проверка офлайн-режима…</span><button class="btn secondary" id="pwa-persist" hidden>Запросить постоянное хранение</button></div></footer>
 </div>
-<nav class="mobile-nav" aria-label="Навигация"><button class="active" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Табель</button><button data-tab="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Геозона</button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></svg>Настройки</button></nav>
+<nav class="mobile-nav" aria-label="Навигация"><button class="active" data-tab="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg>Табель</button><button data-tab="geo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Геозона</button><button data-tab="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 17h16M9 4v6m6 4v6"/></svg>Настройки</button><button data-tab="works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>Доп. работы</button></nav>
 <div class="modalback" id="modal-back" role="presentation"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="sectiontitle"><h2 id="modal-title">Изменить день</h2><button class="icon-btn" id="close-modal" aria-label="Закрыть">×</button></div><div id="day-form"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -157,9 +212,9 @@
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const STORAGE='moy-tabel-v1';
-const DEFAULT={version:1,days:{},calendarOverrides:{},settings:{startCompBalance:0,lunchEnabled:true,lunchDaily:12,lunchFriday:60,week:[480,480,480,480,420,0,0],region:'tatarstan',breakMinutes:48,breakShift1:48,breakShift2:42,breakThreshold:360,startingBalance:0,alternatingShifts:true,shiftAnchor:'2026-11-09',anchorShift:1,shift1Start:'07:00',shift1End:'16:00',shift2Start:'15:00',shift2End:'00:00'},geo:{lat:null,lng:null,radius:180,accuracy:100,mode:'radius',polygon:[]}};
+const DEFAULT={version:1,days:{},extraWorks:[],calendarOverrides:{},settings:{startCompBalance:0,lunchEnabled:true,lunchDaily:12,lunchFriday:60,week:[480,480,480,480,420,0,0],region:'tatarstan',breakMinutes:48,breakShift1:48,breakShift2:42,breakThreshold:360,startingBalance:0,alternatingShifts:true,shiftAnchor:'2026-11-09',anchorShift:1,shift1Start:'07:00',shift1End:'16:00',shift2Start:'15:00',shift2End:'00:00'},geo:{lat:null,lng:null,radius:180,accuracy:100,mode:'radius',polygon:[]}};
 const clone=x=>JSON.parse(JSON.stringify(x));
-let state=clone(DEFAULT);try{let raw=localStorage.getItem(STORAGE);if(raw){const obj=JSON.parse(raw);if(obj&&obj.version===1&&obj.days&&obj.settings){state={...clone(DEFAULT),...obj,calendarOverrides:{...clone(DEFAULT).calendarOverrides,...obj.calendarOverrides},settings:{...clone(DEFAULT).settings,...obj.settings},geo:{...clone(DEFAULT).geo,...obj.geo}}}}}catch(e){console.warn('Storage error',e)}
+let state=clone(DEFAULT);try{let raw=localStorage.getItem(STORAGE);if(raw){const obj=JSON.parse(raw);if(obj&&obj.version===1&&obj.days&&obj.settings){state={...clone(DEFAULT),...obj,extraWorks:Array.isArray(obj.extraWorks)?obj.extraWorks:[],calendarOverrides:{...clone(DEFAULT).calendarOverrides,...obj.calendarOverrides},settings:{...clone(DEFAULT).settings,...obj.settings},geo:{...clone(DEFAULT).geo,...obj.geo}}}}}catch(e){console.warn('Storage error',e)}
 const pad=v=>String(v).padStart(2,'0');
 const now=new Date();let viewY=now.getFullYear(),viewM=now.getMonth(),selected=dateKey(now),modalDate=null;
 let geoWatch=null,geoInside=null,geoCandidate=null,geoCandidateSince=0,geoLastPoint=null,geoLastEvent='';
@@ -203,7 +258,19 @@ function mondayUTC(k){const d=dateFrom(k),w=weekIndex(d);return Date.UTC(d.getFu
 function shiftNo(k){const settings=state.settings;const first=Number(settings.anchorShift)===2?2:1;if(settings.alternatingShifts===false)return first;const anchor=/^\d{4}-\d{2}-\d{2}$/.test(settings.shiftAnchor||'')?settings.shiftAnchor:'2026-11-09';const delta=Math.round((mondayUTC(k)-mondayUTC(anchor))/604800000);return ((delta%2+2)%2===0)?first:3-first}
 function timeFmt(m){return pad(((Math.floor(m/60)%24)+24)%24)+':'+pad(((m%60)+60)%60)}
 function breakForShift(k){const st=state.settings;const n=shiftNo(k);return Number(st[n===1?'breakShift1':'breakShift2']??st.breakMinutes??60)}
-function shiftSession(k,plannedMinutes){if(!(plannedMinutes>0))return null;const s=state.settings,n=shiftNo(k),a=timeOfDay(n===1?s.shift1Start:s.shift2Start),b=timeOfDay(n===1?s.shift1End:s.shift2End);if(a==null||b==null)return null;let gross=b-a;if(gross<=0)gross+=1440;const fullDay=Math.max(...s.week.map(Number),0);const adjusted=gross+plannedMinutes-(gross-breakForShift(k));if(adjusted<=0||adjusted>1440)return null;return {start:timeFmt(a),end:timeFmt(a+adjusted),overnight:a+adjusted>=1440,shift:n}}
+function shiftSession(k,plannedMinutes){
+ // Важное: начало и конец берутся именно из настроек смены. Для короткого дня
+ // уменьшаем только длительность относительно полной нормы, не пересчитываем конец через обед.
+ if(!(plannedMinutes>0))return null;
+ const s=state.settings,n=shiftNo(k),a=timeOfDay(n===1?s.shift1Start:s.shift2Start),b=timeOfDay(n===1?s.shift1End:s.shift2End);
+ if(a==null||b==null)return null;
+ let gross=b-a;if(gross<=0)gross+=1440;
+ const fullDay=Math.max(...s.week.map(Number),0);
+ const shortened=Math.max(0,fullDay-plannedMinutes);
+ const adjusted=gross-shortened;
+ if(adjusted<=0||adjusted>1440)return null;
+ return {start:timeFmt(a),end:timeFmt(a+adjusted),overnight:a+adjusted>=1440,shift:n};
+}
 function shiftLabel(k,plan){const v=shiftNo(k),t=shiftSession(k,plan);return `${v}-я смена${t?' · '+t.start+'–'+t.end+(t.overnight?' (следующий день)':''):''}`}
  function dayInfo(k){const base=baseline(k),entry=state.days[k]||null;let kind=entry?.kind||'default',plan=entry?.planOverride!=null?Math.max(0,Number(entry.planOverride)):base.plan;
   if(kind==='holiday'||kind==='off')plan=0;
@@ -212,7 +279,13 @@ function shiftLabel(k,plan){const v=shiftNo(k),t=shiftSession(k,plan);return `${
   let raw=0,open=false;for(const ss of entry?.sessions||[]){const a=timeOfDay(ss.start),b=timeOfDay(ss.end);if(a!=null){if(b!=null){let diff=b-a;if(diff<0)diff+=1440;raw+=diff}else{const nowTime=new Date(),opened=dateFrom(k);opened.setHours(Math.floor(a/60),a%60,0,0);const elapsed=Math.floor((nowTime-opened)/60000);if(elapsed>=0&&elapsed<=1440){raw+=elapsed;open=true}}}}
   const br=entry?.breakOverride!=null?Math.max(0,Number(entry.breakOverride)):(raw>=state.settings.breakThreshold?breakForShift(k):0);
   const worked=entry?.workedOverride!=null?Math.max(0,Number(entry.workedOverride)):Math.max(0,raw-Math.min(raw,br));
-  const extra=entry?.extraMinutes==null?(effectivePlan===0?worked:0):Math.min(worked,Math.max(0,Number(entry.extraMinutes)||0));
+  // Нулевая норма = автоматические сверхурочные в выходной/праздник.
+  // В рабочий день сверхурочные указываются отдельно от часов, компенсируемых обычным балансом.
+  const isRestDay=effectivePlan===0&&!exempt;
+  const weekdayRequest=entry?.overtimeWeekdayMinutes??(!isRestDay?entry?.extraMinutes:null)??0;
+  const weekdayOvertime=!isRestDay?Math.min(Math.max(0,worked-effectivePlan),Math.max(0,Number(weekdayRequest)||0)):0;
+  const weekendOvertime=isRestDay?worked:0;
+  const extra=weekdayOvertime+weekendOvertime;
   const regularWorked=Math.max(0,worked-extra),recorded=Boolean(entry?.confirmed);
   const shortfall=Math.max(0,effectivePlan-regularWorked);
   const compEligible=kind==='timeoff'||entry?.absenceKind==='comp';
@@ -220,17 +293,17 @@ function shiftLabel(k,plan){const v=shiftNo(k),t=shiftSession(k,plan);return `${
   const compUsed=recorded?Math.min(shortfall,requestedUsed):0;
   const compEarned=recorded?(entry?.compEarnedOverride!=null?Math.max(0,Number(entry.compEarnedOverride)||0):(entry?.compCredit===false?0:extra)):0;
   const change=recorded?(regularWorked-effectivePlan+compUsed):0;
-  return {entry,kind,base,plan,effectivePlan,exempt,worked,extra,regularWorked,raw,open,breakMinutes:br,recorded,change,shortfall,compUsed,compEarned,absenceKind:entry?.absenceKind||'debt',holiday:kind==='holiday'?'Праздник':kind==='off'?'Выходной':base.holiday};
+  return {entry,kind,base,plan,effectivePlan,exempt,worked,extra,weekdayOvertime,weekendOvertime,regularWorked,raw,open,breakMinutes:br,recorded,change,shortfall,compUsed,compEarned,absenceKind:entry?.absenceKind||'debt',holiday:kind==='holiday'?'Праздник':kind==='off'?'Выходной':base.holiday};
  }
- function totals(){let balance=Number(state.settings.startingBalance)||0,recordCount=0,wholeWorked=0,wholeDebt=0,extra=0,compEarned=0,compUsed=0;
-  for(const k of Object.keys(state.days)){const d=dayInfo(k);if(d.recorded){recordCount++;balance+=d.change;wholeWorked+=d.worked;extra+=d.extra;compEarned+=d.compEarned;compUsed+=d.compUsed;if(d.change<0)wholeDebt-=d.change}}
-  return {balance,recordCount,wholeWorked,wholeDebt,extra,compEarned,compUsed,compBalance:(Number(state.settings.startCompBalance)||0)+compEarned-compUsed};
+ function totals(){let balance=Number(state.settings.startingBalance)||0,recordCount=0,wholeWorked=0,wholeDebt=0,extra=0,weekdayOvertime=0,weekendOvertime=0,compEarned=0,compUsed=0;
+  for(const k of Object.keys(state.days)){const d=dayInfo(k);if(d.recorded){recordCount++;balance+=d.change;wholeWorked+=d.worked;extra+=d.extra;weekdayOvertime+=d.weekdayOvertime;weekendOvertime+=d.weekendOvertime;compEarned+=d.compEarned;compUsed+=d.compUsed;if(d.change<0)wholeDebt-=d.change}}
+  return {balance,recordCount,wholeWorked,wholeDebt,extra,weekdayOvertime,weekendOvertime,compEarned,compUsed,compBalance:(Number(state.settings.startCompBalance)||0)+compEarned-compUsed};
  }
- function monthTotals(y,m){let norm=0,worked=0,net=0,missing=0,confirmed=0,days=0,debt=0,comp=0,exempt=0,extra=0,compEarned=0,compUsed=0;
+ function monthTotals(y,m){let norm=0,worked=0,net=0,missing=0,confirmed=0,days=0,debt=0,comp=0,exempt=0,extra=0,weekdayOvertime=0,weekendOvertime=0,compEarned=0,compUsed=0;
   const t=dateKey(new Date());for(let n=1;n<=new Date(y,m+1,0).getDate();n++){const k=dateKey(new Date(y,m,n,12)),v=dayInfo(k);norm+=v.effectivePlan;
-   if(v.recorded){worked+=v.worked;extra+=v.extra;net+=v.change;confirmed++;compEarned+=v.compEarned;compUsed+=v.compUsed;if(v.change<0)debt-=v.change;if(v.exempt)exempt+=v.plan}
+   if(v.recorded){worked+=v.worked;extra+=v.extra;weekdayOvertime+=v.weekdayOvertime;weekendOvertime+=v.weekendOvertime;net+=v.change;confirmed++;compEarned+=v.compEarned;compUsed+=v.compUsed;if(v.change<0)debt-=v.change;if(v.exempt)exempt+=v.plan}
    else if(k<t&&v.effectivePlan>0)missing++;if(v.effectivePlan>0)days++;
-  }return {norm,worked,net,missing,confirmed,days,debt,comp,exempt,extra,compEarned,compUsed};
+  }return {norm,worked,net,missing,confirmed,days,debt,comp,exempt,extra,weekdayOvertime,weekendOvertime,compEarned,compUsed};
  }
  function lunchWeek(k){const s=state.settings,start=mondayUTC(k),daily=Number(s.lunchDaily)||0;let earned=0,eligible=0;
   for(let i=0;i<5;i++){const date=new Date(start+i*86400000),dk=date.toISOString().slice(0,10),d=dayInfo(dk);if(!d.recorded||d.worked<=0||d.effectivePlan<=0||d.entry?.lunchCredit===false)continue;earned+=daily;eligible++}
@@ -238,10 +311,10 @@ function shiftLabel(k,plan){const v=shiftNo(k),t=shiftSession(k,plan);return `${
   const redeemed=(f.recorded&&f.worked>0&&f.effectivePlan>0&&f.entry?.lunchUse!==false)?Math.min(earned,Math.max(0,Number(s.lunchFriday)||0)):0;
   return {earned,redeemed,balance:earned-redeemed,eligible};
  }
-function showTab(tab){for(const name of ['dashboard','geo','settings'])$('view-'+name).classList.toggle('active',name===tab);for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b.dataset.tab===tab);if(tab==='settings')renderSettings();if(tab==='geo'){renderGeo();ensureGeoMap();}if(tab==='dashboard')renderDashboard();window.scrollTo({top:0,behavior:'smooth'})}
+function showTab(tab){for(const name of ['dashboard','geo','settings','works'])$('view-'+name).classList.toggle('active',name===tab);for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b.dataset.tab===tab);if(tab==='settings')renderSettings();if(tab==='geo'){renderGeo();ensureGeoMap();}if(tab==='dashboard')renderDashboard();if(tab==='works')renderWorks();window.scrollTo({top:0,behavior:'smooth'})}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
 function renderDashboard(){const totalsAll=totals(),month=monthTotals(viewY,viewM);$('total-balance').textContent=signedFmt(totalsAll.balance);$('balance-hint').textContent=totalsAll.recordCount?`${totalsAll.recordCount} отмеченных дней · общий итог`:'Нет отмеченных смен';
- $('balance-caption').textContent='По внесённым дням, включая начальный остаток · без дополнительных часов';$('month-norm').textContent=simpleFmt(month.norm);$('month-worked').textContent=simpleFmt(month.worked);$('month-balance').textContent=signedFmt(month.net);$('month-extra').textContent=simpleFmt(month.extra);$('extra-total').textContent=hoursFmt(totalsAll.extra);
+ $('balance-caption').textContent='По внесённым дням, включая начальный остаток · без выделенных сверхурочных';$('month-norm').textContent=simpleFmt(month.norm);$('month-worked').textContent=simpleFmt(month.worked);$('month-balance').textContent=signedFmt(month.net);$('month-extra').textContent=simpleFmt(month.extra);$('extra-total').textContent=hoursFmt(totalsAll.extra);$('overtime-breakdown').textContent='Сверхурочно: будни '+hoursFmt(totalsAll.weekdayOvertime)+' · выходные и праздники '+hoursFmt(totalsAll.weekendOvertime);$('month-overtime-split').textContent='Будни '+hoursFmt(month.weekdayOvertime)+' · выходные '+hoursFmt(month.weekendOvertime);
   $('comp-balance').textContent=signedFmt(totalsAll.compBalance);$('comp-hint').textContent='Начислено '+hoursFmt(totalsAll.compEarned)+' · использовано '+hoursFmt(totalsAll.compUsed);
   const lunch=lunchWeek(selected);$('lunch-balance').textContent=state.settings.lunchEnabled?hoursFmt(lunch.balance):'выкл.';$('lunch-hint').textContent=state.settings.lunchEnabled?'Начислено '+lunch.earned+' мин · использовано '+lunch.redeemed+' мин · неделя выбранной даты':'Включи в настройках';
  $('month-balance').className=month.net<0?'negative':month.net>0?'positive':'zero';
@@ -250,13 +323,13 @@ function renderDashboard(){const totalsAll=totals(),month=monthTotals(viewY,view
  const grid=$('calendar');let html=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<div class="cal-dayname">${x}</div>`).join('');const first=weekIndex(new Date(viewY,viewM,1));for(let z=0;z<first;z++)html+='<div class="day empty"></div>';
  const today=dateKey(new Date());for(let n=1;n<=new Date(viewY,viewM+1,0).getDate();n++){
  const k=dateKey(new Date(viewY,viewM,n,12)),d=dayInfo(k);let klass='day';if(d.effectivePlan===0)klass+=' weekend';if(d.holiday&&d.effectivePlan===0)klass+=' holiday';if(d.recorded){klass+=' recorded';if(d.exempt)klass+=' exempt';else if(d.compUsed>0)klass+=' exempt';else if(d.extra>0)klass+=' extra-work';else if(d.change>0)klass+=' pos';else if(d.change<0)klass+=' neg'}if(k===today)klass+=' today';if(k===selected)klass+=' selected';
- const detail=d.recorded?(d.exempt?'Уваж.':d.compUsed>0?'Отгул '+hoursFmt(d.compUsed):d.extra>0?'Доп. '+hoursFmt(d.extra)+(d.change!==0?' / '+signedFmt(d.change):''):signedFmt(d.change)):(d.holiday&&d.effectivePlan===0?'Выходн.':d.base.short?'−1ч норма':'');const sc=d.effectivePlan>0?`<small class="shift-tag">${shiftNo(k)}см</small>`:'';html+=`<button class="${klass}" data-date="${k}" title="${escapeHTML(fmtDate(k))}: ${escapeHTML(d.holiday||'Рабочий день')} · ${escapeHTML(shiftLabel(k,d.effectivePlan))}" aria-label="${escapeHTML(fmtDate(k))}"><span class="n">${n}${sc}</span><span class="sub">${detail||'&nbsp;'}</span></button>`;
+ const detail=d.recorded?(d.exempt?'Уваж.':d.compUsed>0?'Отгул '+hoursFmt(d.compUsed):d.extra>0?'Сверх. '+hoursFmt(d.extra)+(d.change!==0?' / '+signedFmt(d.change):''):signedFmt(d.change)):(d.holiday&&d.effectivePlan===0?'Выходн.':d.base.short?'−1ч норма':'');const sc=d.effectivePlan>0?`<small class="shift-tag">${shiftNo(k)}см</small>`:'';html+=`<button class="${klass}" data-date="${k}" title="${escapeHTML(fmtDate(k))}: ${escapeHTML(d.holiday||'Рабочий день')} · ${escapeHTML(shiftLabel(k,d.effectivePlan))}" aria-label="${escapeHTML(fmtDate(k))}"><span class="n">${n}${sc}</span><span class="sub">${detail||'&nbsp;'}</span></button>`;
  }
  grid.innerHTML=html;grid.querySelectorAll('[data-date]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.date;renderDashboard()}));
- const d=dayInfo(selected);$('day-badge').textContent=d.recorded?(d.open?'Смена идёт':d.exempt?'Освобождён':d.compUsed>0?'Отгул':d.extra>0?'Доп. часы':d.change>0?'Переработка':d.change<0?'Недоработка':'В норме'):(d.holiday&&d.effectivePlan===0?'Выходной':'Не заполнен');
- $('selected-summary').innerHTML=`<div class="date-head"><div><span class="eyebrow">${weekdays[weekIndex(dateFrom(selected))]}</span><h3>${escapeHTML(fmtDate(selected))}</h3><span class="small muted">${escapeHTML(d.effectivePlan>0?shiftLabel(selected,d.effectivePlan):d.holiday||'Выходной')}</span></div></div><div class="details-grid"><div><label>Норма</label><strong>${hoursFmt(d.effectivePlan)}</strong></div><div><label>Факт</label><strong>${d.recorded?hoursFmt(d.worked):'—'}</strong></div><div><label>Баланс</label><strong class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${d.recorded?signedFmt(d.change):'—'}</strong></div><div><label>Доп. часы</label><strong class="extra-text">${d.recorded?hoursFmt(d.extra):'—'}</strong></div></div><div class="btnrow"><button class="btn ghost" id="edit-day" style="flex:2">✎ Изменить день</button><button class="btn" id="mark-full">✓ Отработано</button></div>${d.entry?.note?`<div class="notes">${escapeHTML(d.entry.note)}</div>`:''}`;
+ const d=dayInfo(selected);$('day-badge').textContent=d.recorded?(d.open?'Смена идёт':d.exempt?'Освобождён':d.compUsed>0?'Отгул':d.extra>0?'Сверхурочно':d.change>0?'Переработка':d.change<0?'Недоработка':'В норме'):(d.holiday&&d.effectivePlan===0?'Выходной':'Не заполнен');
+ $('selected-summary').innerHTML=`<div class="date-head"><div><span class="eyebrow">${weekdays[weekIndex(dateFrom(selected))]}</span><h3>${escapeHTML(fmtDate(selected))}</h3><span class="small muted">${escapeHTML(d.effectivePlan>0?shiftLabel(selected,d.effectivePlan):d.holiday||'Выходной')}</span></div></div><div class="details-grid"><div><label>Норма</label><strong>${hoursFmt(d.effectivePlan)}</strong></div><div><label>Факт</label><strong>${d.recorded?hoursFmt(d.worked):'—'}</strong></div><div><label>Баланс</label><strong class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${d.recorded?signedFmt(d.change):'—'}</strong></div><div><label>Сверхурочно · будни</label><strong class="extra-text">${d.recorded?hoursFmt(d.weekdayOvertime):'—'}</strong></div><div><label>Сверхурочно · выходные</label><strong class="extra-text">${d.recorded?hoursFmt(d.weekendOvertime):'—'}</strong></div></div><div class="btnrow"><button class="btn ghost" id="edit-day" style="flex:2">✎ Изменить день</button><button class="btn" id="mark-full">✓ Отработано</button></div>${d.entry?.note?`<div class="notes">${escapeHTML(d.entry.note)}</div>`:''}`;
  $('edit-day').onclick=()=>openDay(selected);$('mark-full').onclick=()=>fullDay(selected);
- const rec=Object.keys(state.days).filter(k=>dayInfo(k).recorded).sort().reverse().slice(0,6);$('record-count').textContent=rec.length?'последние '+rec.length:'пока нет';$('recent-list').innerHTML=rec.length?rec.map(k=>{const d=dayInfo(k);return `<button class="recordline" data-rec="${k}" style="width:100%;border:0;text-align:left;cursor:pointer"><div><strong>${escapeHTML(fmtDate(k))}</strong><span>${d.exempt?'Отпуск / больничный':d.worked?`Отработано ${hoursFmt(d.worked)}`:'Без работы'}${d.extra>0?' · доп. '+hoursFmt(d.extra):''}${d.compUsed>0?' · отгул '+hoursFmt(d.compUsed):''} · план ${hoursFmt(d.effectivePlan)}</span></div><em class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${d.extra>0?'<span class="extra-text">Доп. '+hoursFmt(d.extra)+'</span>':''}${d.change!==0?signedFmt(d.change):''}</em></button>`}).join(''):'<div class="empty-state">Здесь появятся сохранённые дни. Выбери дату и нажми «Изменить день».</div>';
+ const rec=Object.keys(state.days).filter(k=>dayInfo(k).recorded).sort().reverse().slice(0,6);$('record-count').textContent=rec.length?'последние '+rec.length:'пока нет';$('recent-list').innerHTML=rec.length?rec.map(k=>{const d=dayInfo(k);return `<button class="recordline" data-rec="${k}" style="width:100%;border:0;text-align:left;cursor:pointer"><div><strong>${escapeHTML(fmtDate(k))}</strong><span>${d.exempt?'Отпуск / больничный':d.worked?`Отработано ${hoursFmt(d.worked)}`:'Без работы'}${d.extra>0?' · сверх. '+hoursFmt(d.extra):''}${d.compUsed>0?' · отгул '+hoursFmt(d.compUsed):''} · план ${hoursFmt(d.effectivePlan)}</span></div><em class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${d.extra>0?'<span class="extra-text">Доп. '+hoursFmt(d.extra)+'</span>':''}${d.change!==0?signedFmt(d.change):''}</em></button>`}).join(''):'<div class="empty-state">Здесь появятся сохранённые дни. Выбери дату и нажми «Изменить день».</div>';
  $('recent-list').querySelectorAll('[data-rec]').forEach(b=>b.addEventListener('click',()=>{selected=b.dataset.rec;viewY=dateFrom(selected).getFullYear();viewM=dateFrom(selected).getMonth();openDay(selected)}));
 }
 $('prev-month').onclick=()=>{viewM--;if(viewM<0){viewM=11;viewY--}selected=dateKey(new Date(viewY,viewM,1,12));renderDashboard()};
@@ -274,56 +347,125 @@ function fullDay(k){
  if(save())toast('День отмечен как отработанный');renderDashboard();
 }
 function kindForEdit(d){return d.entry?.kind||'default'}
- function openDay(k){modalDate=k;const d=dayInfo(k),e=d.entry||{},suggestion=shiftSession(k,d.effectivePlan);$('modal-title').textContent=fmtDate(k);
-  $('day-form').innerHTML=`<div class="field"><label for="edit-kind">Тип дня</label><select id="edit-kind"><option value="default">По производственному календарю</option><option value="work">Рабочий день (вручную)</option><option value="off">Выходной (норма 0)</option><option value="holiday">Праздник (норма 0)</option><option value="timeoff">Отгул (из банка отгулов)</option><option value="vacation">Отпуск (без долга)</option><option value="sick">Больничный (без долга)</option></select></div>
-  <div class="formrow"><div class="field"><label for="edit-plan">Норма, ч:мин</label><input class="input mono" id="edit-plan" value="${hoursFmt(d.plan)}"></div><div class="field"><label for="edit-break">Перерыв, минут</label><input class="input mono" id="edit-break" type="number" min="0" max="300" placeholder="Авто: ${breakForShift(k)}" value="${e.breakOverride??''}"></div></div>
-  <p class="help">Норма уже заполнена. Обед зависит от выбранной смены (если поле пустое). Время начала и конца подставлено по смене, но его можно изменить.</p>
-  <div class="sectionsep"></div><div class="notes" style="margin-bottom:12px">План: <b>${escapeHTML(shiftLabel(k,d.effectivePlan))}</b>. Начало и конец автоматически заполняются по выбранной неделе.</div>
-  <div class="sectiontitle" style="margin:0 0 10px"><h2 style="font-size:15px">Приход и уход</h2><button class="btn ghost" id="add-session" style="padding:9px 11px;min-height:36px">+ Интервал</button></div>
-  <div class="btnrow" style="margin-bottom:10px"><button class="btn secondary" id="fill-plan-session" ${suggestion?'':'disabled'}>↙ Подставить мою смену</button></div><div id="edit-sessions"></div>
-  <div class="formrow"><div class="field"><label for="edit-worked">Факт вручную, ч:мин</label><input class="input mono" id="edit-worked" placeholder="Авто по времени" value="${e.workedOverride!=null?hoursFmt(e.workedOverride):''}"></div><div class="field"><label for="edit-absence">Недоработка за счёт</label><select id="edit-absence"><option value="debt">Долг (не отработано)</option><option value="comp">Отгул (из банка)</option></select></div></div>
-  <p class="help">Факт автоматически считается из времени прихода и ухода с вычетом перерыва. Если укажешь «Отгул», недоработка будет вычтена из банка отгулов, но не из основного баланса.</p>
-  <div class="sectionsep"></div>
-  <div class="field"><label for="edit-extra">Дополнительные часы, ч:мин</label><input class="input mono" id="edit-extra" placeholder="Авто для выходных/праздников" value="${e.extraMinutes!=null?hoursFmt(e.extraMinutes):''}"></div>
-  <div class="formrow"><div class="field"><label for="edit-comp-earned">Начислить отгулов, ч:мин</label><input class="input mono" id="edit-comp-earned" placeholder="Авто по доп. часам" value="${e.compEarnedOverride!=null?hoursFmt(e.compEarnedOverride):''}"></div><div class="field"><label for="edit-comp-used">Использовать отгулов, ч:мин</label><input class="input mono" id="edit-comp-used" placeholder="Авто по недоработке" value="${e.compUsedOverride!=null?hoursFmt(e.compUsedOverride):''}"></div></div>
-  <label class="checkbox-line"><input id="edit-comp-credit" type="checkbox" ${e.compCredit===false?'':'checked'}><span>Зачислять дополнительные часы в банк отгулов (если поле начисления пустое). За выходной с 5 часами работы получишь +5 часов и в «Доп.», и в банк, но не в основной баланс.</span></label>
-  <p class="help">В поле использования можно указать только часть недоработки: остаток останется долгом. Если весь день — отгул, выбери тип «Отгул».</p>
-  <div class="sectionsep"></div><label class="checkbox-line"><input id="edit-lunch-credit" type="checkbox" ${e.lunchCredit===false?'':'checked'}><span>Начислить 12 обеденных минут за этот рабочий день (только справочный учёт).</span></label>
-  <label class="checkbox-line" id="edit-lunch-friday-wrap" style="${weekIndex(dateFrom(k))===4?'':'display:none'}"><input id="edit-lunch-friday" type="checkbox" ${e.lunchUse===false?'':'checked'}><span>В пятницу использован накопленный обеденный час для раннего ухода.</span></label>
-  <div class="field"><label for="edit-note">Комментарий</label><textarea id="edit-note" placeholder="Например: с 07:00 до 11:00, остальное — отгул">${escapeHTML(e.note||'')}</textarea></div>
-  <div class="previewbox" id="edit-preview"></div><div class="btnrow" style="margin-top:17px"><button class="btn" id="save-day" style="flex:2">Сохранить день</button><button class="btn danger" id="delete-day">Удалить запись</button></div>`;
-  $('edit-kind').value=kindForEdit(d);$('edit-absence').value=e.absenceKind||(e.kind==='timeoff'?'comp':'debt');
-  const sessions=Array.isArray(e.sessions)&&e.sessions.length?e.sessions:(!d.recorded&&suggestion?[{start:suggestion.start,end:suggestion.end}]:[]);
+ function openDay(k){
+  modalDate=k;
+  const d=dayInfo(k),e=d.entry||{},
+        nominalPlan=Math.max(...state.settings.week.map(Number),480),
+        suggestion=shiftSession(k,d.effectivePlan>0?d.effectivePlan:nominalPlan),
+        savedPlan=d.plan;
+  $('modal-title').textContent=fmtDate(k);
+  $('day-form').innerHTML=`
+  <div class="edit-main-head"><strong>Приход и уход</strong><span class="label-chip" id="edit-shift-chip">${shiftNo(k)}-я смена</span></div>
+  <div class="field"><label for="edit-kind">Тип дня</label><select id="edit-kind">
+    <option value="default">По производственному календарю</option>
+    <option value="work">Рабочий день (вручную)</option>
+    <option value="off">Выходной · норма 0</option>
+    <option value="holiday">Праздник · норма 0</option>
+    <option value="timeoff">Отгул (из банка отгулов)</option>
+    <option value="vacation">Отпуск (без долга)</option>
+    <option value="sick">Больничный (без долга)</option>
+  </select></div>
+  <div class="edit-shift-hint" id="edit-suggested-shift">${suggestion?`По настройкам: ${suggestion.start}–${suggestion.end} · обед ${breakForShift(k)} мин`:'Проверь настройки времени смены.'}</div>
+  <div id="edit-sessions"></div>
+  <div class="btnrow" style="margin-top:10px"><button class="btn secondary" id="fill-plan-session" ${suggestion?'':'disabled'}>↙ Подставить время смены</button><button class="btn ghost" id="add-session">+ Интервал</button></div>
+  <div class="previewbox edit-main-preview" id="edit-preview" aria-live="polite"></div>
+  <details class="edit-fold"><summary><span>Обед и фактические часы</span></summary><div class="edit-fold-body">
+    <div class="formrow"><div class="field"><label for="edit-break">Обед, минут</label><input id="edit-break" class="input mono" type="number" min="0" max="300" placeholder="Авто: ${breakForShift(k)}" value="${e.breakOverride??''}"></div><div class="field"><label for="edit-worked">Факт вручную, ч:мин</label><input id="edit-worked" class="input mono" placeholder="Считается автоматически" value="${e.workedOverride!=null?hoursFmt(e.workedOverride):''}"></div></div>
+    <p class="help">Если обед не менялся, оставь поле пустым — применится перерыв своей смены. Факт вручную заменяет расчёт по приходу и уходу.</p>
+    <label class="checkbox-line"><input id="edit-lunch-credit" type="checkbox" ${e.lunchCredit===false?'':'checked'}><span>Начислять обеденные минуты за этот день (справочный счётчик)</span></label>
+    <label class="checkbox-line" id="edit-lunch-friday-wrap" style="${weekIndex(dateFrom(k))===4?'':'display:none'}"><input id="edit-lunch-friday" type="checkbox" ${e.lunchUse===false?'':'checked'}><span>Использовать в пятницу накопленный обеденный час</span></label>
+  </div></details>
+  <details class="edit-fold" id="edit-overtime-fold"><summary><span>Сверхурочные</span><span class="label-chip" id="edit-overtime-badge">0:00</span></summary><div class="edit-fold-body">
+    <div class="field" id="edit-weekday-ot-row"><label for="edit-overtime-weekday">Сверхурочные в будни, ч:мин</label><input class="input mono" id="edit-overtime-weekday" inputmode="numeric" placeholder="0:00" value="${e.overtimeWeekdayMinutes!=null?hoursFmt(e.overtimeWeekdayMinutes):(e.extraMinutes!=null&&d.effectivePlan>0?hoursFmt(e.extraMinutes):'')}"></div>
+    <div class="readout" id="edit-weekend-ot-row" hidden>Выходной или праздник: <strong id="edit-overtime-weekend">0:00</strong> сверхурочных автоматически — весь факт за день.</div>
+    <p class="help" id="edit-overtime-help">В будни вручную выдели из часов сверх нормы именно сверхурочные. Если оставить 0:00, обычный плюс остаётся в общем балансе. В выходные всё время учитывается сверхурочно автоматически.</p>
+    <label class="checkbox-line"><input id="edit-comp-credit" type="checkbox" ${e.compCredit===false?'':'checked'}><span>Зачислить выделенные сверхурочные также в банк отгулов</span></label>
+    <div class="field"><label for="edit-comp-earned">Начислить отгулов вручную, ч:мин</label><input class="input mono" id="edit-comp-earned" placeholder="Авто по сверхурочным" value="${e.compEarnedOverride!=null?hoursFmt(e.compEarnedOverride):''}"></div>
+  </div></details>
+  <details class="edit-fold"><summary><span>Норма часов и отгулы</span></summary><div class="edit-fold-body">
+    <div class="field"><label for="edit-plan">Норма за этот день, ч:мин</label><input class="input mono" id="edit-plan" value="${hoursFmt(savedPlan)}"></div>
+    <div class="formrow"><div class="field"><label for="edit-absence">Недоработка за счёт</label><select id="edit-absence"><option value="debt">Долг</option><option value="comp">Отгул из банка</option></select></div><div class="field"><label for="edit-comp-used">Использовать отгулов, ч:мин</label><input class="input mono" id="edit-comp-used" placeholder="Авто по недоработке" value="${e.compUsedOverride!=null?hoursFmt(e.compUsedOverride):''}"></div></div>
+    <p class="help">Использованные часы отгулов уменьшают банк отгулов, но не основной баланс. Норму дня можно исправить вручную.</p>
+  </div></details>
+  <details class="edit-fold"><summary><span>Комментарий</span></summary><div class="edit-fold-body"><div class="field"><label for="edit-note">Заметка о дне</label><textarea id="edit-note" placeholder="Например: отработал до 11:00, остальное — отгул">${escapeHTML(e.note||'')}</textarea></div></div></details>
+  <div class="btnrow edit-actions"><button class="btn" id="save-day" style="flex:2">Сохранить день</button><button class="btn danger" id="delete-day">Удалить</button></div>`;
+  $('edit-kind').value=kindForEdit(d);
+  $('edit-absence').value=e.absenceKind||(e.kind==='timeoff'?'comp':'debt');
+  const sessions=Array.isArray(e.sessions)&&e.sessions.length?e.sessions:(!d.recorded&&d.effectivePlan>0&&suggestion?[{start:suggestion.start,end:suggestion.end}]:[]);
   if(sessions.length)sessions.forEach(ss=>appendSession(ss.start,ss.end));else appendSession('','');
-  $('add-session').onclick=()=>appendSession('','');$('fill-plan-session').onclick=()=>{if(!suggestion)return;$('edit-sessions').innerHTML='';appendSession(suggestion.start,suggestion.end);$('edit-worked').value='';refreshEditPreview()};
-  $('edit-kind').addEventListener('change',()=>{const kind=$('edit-kind').value;const off=['off','holiday','vacation','sick','timeoff'].includes(kind);
-   if(['timeoff','vacation','sick'].includes(kind)||(off&&!d.recorded)){$('edit-sessions').innerHTML='';appendSession('','');$('edit-worked').value='';if(kind==='timeoff')$('edit-comp-used').value=''}
-   if(kind==='timeoff')$('edit-absence').value='comp';
-   if(kind==='off'||kind==='holiday')$('edit-plan').value='0:00';
-   else if(kind==='default'||kind==='work'||kind==='timeoff')$('edit-plan').value=hoursFmt(baseline(k).plan|| (kind==='work'?Number(state.settings.week[weekIndex(dateFrom(k))])||480:0));
-   refreshEditPreview()});
-  $('save-day').onclick=saveDayEditor;$('delete-day').onclick=()=>{if(!state.days[k]){closeModal();return}if(confirm('Удалить отметку за этот день?')){delete state.days[k];save();closeModal();renderDashboard();toast('Запись удалена')}};
-  for(const el of $('day-form').querySelectorAll('input,select'))el.addEventListener('input',refreshEditPreview);refreshEditPreview();$('modal-back').classList.add('show');document.body.style.overflow='hidden';
+  $('add-session').onclick=()=>appendSession('','');
+  $('fill-plan-session').onclick=()=>{if(!suggestion)return;$('edit-sessions').innerHTML='';appendSession(suggestion.start,suggestion.end);$('edit-worked').value='';refreshEditPreview()};
+  $('edit-kind').addEventListener('change',()=>{
+    const kind=$('edit-kind').value;
+    if(['timeoff','vacation','sick'].includes(kind)){
+      $('edit-sessions').innerHTML='';appendSession('','');$('edit-worked').value='';
+    }
+    if(kind==='timeoff')$('edit-absence').value='comp';
+    if(kind==='off'||kind==='holiday')$('edit-plan').value='0:00';
+    else if(kind==='default'||kind==='work'||kind==='timeoff')$('edit-plan').value=hoursFmt(baseline(k).plan||(kind==='work'?(Number(state.settings.week[weekIndex(dateFrom(k))])||480):0));
+    refreshEditPreview();
+  });
+  $('save-day').onclick=saveDayEditor;
+  $('delete-day').onclick=()=>{if(!state.days[k]){closeModal();return}if(confirm('Удалить отметку за этот день?')){delete state.days[k];save();closeModal();renderDashboard();toast('Запись удалена')}};
+  for(const el of $('day-form').querySelectorAll('input,select,textarea'))el.addEventListener('input',refreshEditPreview);
+  refreshEditPreview();$('modal-back').classList.add('show');document.body.style.overflow='hidden';
  }
 function appendSession(a,b){const div=document.createElement('div');div.className='sessionrow';div.innerHTML=`<div class="field"><label>Пришёл</label><input class="input edit-in" type="time" value="${escapeHTML(a||'')}"></div><div class="field"><label>Ушёл</label><input class="input edit-out" type="time" value="${escapeHTML(b||'')}"></div><button type="button" aria-label="Удалить интервал">×</button>`;$('edit-sessions').appendChild(div);div.querySelector('button').onclick=()=>{div.remove();refreshEditPreview()};div.querySelectorAll('input').forEach(el=>el.addEventListener('input',refreshEditPreview))}
- function readEditor(){let err='';const kind=$('edit-kind').value,p=parseHHMM($('edit-plan').value);if(p==null||p<0||p>1440)err='Норма: введи часы в формате 08:00 (0–24 ч).';
-  const bs=$('edit-break').value.trim();let br=bs===''?null:Number(bs);if(br!==null&&(!Number.isFinite(br)||br<0||br>300))err='Перерыв должен быть от 0 до 300 минут.';
-  const ws=$('edit-worked').value.trim();let workedOverride=ws===''?null:parseHHMM(ws);if(ws!==''&&(workedOverride==null||workedOverride<0||workedOverride>2880))err='Факт вручную: введи время 06:00.';
-  const xs=$('edit-extra').value.trim();let extraMinutes=xs===''?null:parseHHMM(xs);if(xs!==''&&(extraMinutes==null||extraMinutes<0||extraMinutes>2880))err='Проверь дополнительные часы.';
-  const cs=$('edit-comp-earned').value.trim();let compEarnedOverride=cs===''?null:parseHHMM(cs);if(cs!==''&&(compEarnedOverride==null||compEarnedOverride<0||compEarnedOverride>2880))err='Проверь начисление отгулов.';
-  const us=$('edit-comp-used').value.trim();let compUsedOverride=us===''?null:parseHHMM(us);if(us!==''&&(compUsedOverride==null||compUsedOverride<0||compUsedOverride>2880))err='Проверь использование отгулов.';
-  const sessions=[];for(const row of $('edit-sessions').children){const a=row.querySelector('.edit-in').value,b=row.querySelector('.edit-out').value;if(a||b){if(!a||!b){if(workedOverride===null)err='Укажи время прихода и ухода.'}else sessions.push({start:a,end:b,source:'manual'})}}
-  const defaultPlan=baseline(modalDate).plan;const planOverride=(kind==='default'&&p===defaultPlan)?null:p;
-  return {err,entry:{kind,planOverride,breakOverride:br,workedOverride,sessions,extraMinutes,compEarnedOverride,compUsedOverride,compCredit:$('edit-comp-credit').checked,absenceKind:kind==='timeoff'?'comp':$('edit-absence').value,lunchCredit:$('edit-lunch-credit').checked,lunchUse:$('edit-lunch-friday').checked,note:$('edit-note').value.trim(),confirmed:true}};
+ function readEditor(){
+  let err='';const kind=$('edit-kind').value,p=parseHHMM($('edit-plan').value);
+  if(p==null||p<0||p>1440)err='Норма: введи часы в формате 08:00 (0–24 ч).';
+  const bs=$('edit-break').value.trim();let br=bs===''?null:Number(bs);
+  if(br!==null&&(!Number.isInteger(br)||br<0||br>300))err='Обед должен быть от 0 до 300 минут.';
+  const ws=$('edit-worked').value.trim();let workedOverride=ws===''?null:parseHHMM(ws);
+  if(ws!==''&&(workedOverride==null||workedOverride<0||workedOverride>2880))err='Факт вручную: введи время 06:00.';
+  const xs=$('edit-overtime-weekday').value.trim();let weekdayOT=xs===''?null:parseHHMM(xs);
+  if(xs!==''&&(weekdayOT==null||weekdayOT<0||weekdayOT>2880))err='Проверь сверхурочные в будни: например, 01:30.';
+  const cs=$('edit-comp-earned').value.trim();let compEarnedOverride=cs===''?null:parseHHMM(cs);
+  if(cs!==''&&(compEarnedOverride==null||compEarnedOverride<0||compEarnedOverride>2880))err='Проверь начисление отгулов.';
+  const us=$('edit-comp-used').value.trim();let compUsedOverride=us===''?null:parseHHMM(us);
+  if(us!==''&&(compUsedOverride==null||compUsedOverride<0||compUsedOverride>2880))err='Проверь использование отгулов.';
+  const sessions=[];
+  for(const row of $('edit-sessions').children){const a=row.querySelector('.edit-in').value,b=row.querySelector('.edit-out').value;
+    if(a||b){if(!a||!b){if(workedOverride===null)err='Укажи время прихода и ухода.'}else sessions.push({start:a,end:b,source:'manual'})}}
+  const defaultPlan=baseline(modalDate).plan;
+  const planOverride=(kind==='default'&&p===defaultPlan)?null:p;
+  return {err,entry:{kind,planOverride,breakOverride:br,workedOverride,sessions,
+    overtimeWeekdayMinutes:weekdayOT,extraMinutes:null,compEarnedOverride,compUsedOverride,
+    compCredit:$('edit-comp-credit').checked,absenceKind:kind==='timeoff'?'comp':$('edit-absence').value,
+    lunchCredit:$('edit-lunch-credit').checked,lunchUse:$('edit-lunch-friday').checked,
+    note:$('edit-note').value.trim(),confirmed:true}};
  }
- function refreshEditPreview(){if(!modalDate)return;const {err:initialError,entry}=readEditor();let err=initialError;const original=state.days[modalDate];state.days[modalDate]=entry;const d=dayInfo(modalDate);if(original)state.days[modalDate]=original;else delete state.days[modalDate];
-  if(entry.extraMinutes!=null&&entry.extraMinutes>d.worked)err='Доп. часы не могут превышать факт.';
-  if(entry.compUsedOverride!=null&&entry.compUsedOverride>d.shortfall)err='Использование отгула не может превышать недоработку ('+hoursFmt(d.shortfall)+').';
-  $('edit-preview').innerHTML=err?`<div style="color:#bb4750">${escapeHTML(err)}</div>`:`<div><span>Норма</span><b>${hoursFmt(d.effectivePlan)}</b></div><div><span>Факт без перерыва</span><b>${hoursFmt(d.worked)}</b></div><div><span>Доп. часы</span><b class="extra-text">${hoursFmt(d.extra)}</b></div><div><span>Начислено отгулов</span><b>${hoursFmt(d.compEarned)}</b></div><div><span>Использовано отгулов</span><b>${hoursFmt(d.compUsed)}</b></div><div><span>Основной баланс</span><b class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${signedFmt(d.change)}</b></div>`;
+ function previewEditorResult(){
+  const {err:initialError,entry}=readEditor();let err=initialError;
+  const original=state.days[modalDate];state.days[modalDate]=entry;
+  const d=dayInfo(modalDate);
+  if(original)state.days[modalDate]=original;else delete state.days[modalDate];
+  const excess=Math.max(0,d.worked-d.effectivePlan);
+  if(d.effectivePlan>0&&entry.overtimeWeekdayMinutes!=null&&entry.overtimeWeekdayMinutes>excess)err='Сверхурочные в будни не могут превышать время сверх нормы ('+hoursFmt(excess)+').';
+  if(entry.compUsedOverride!=null&&entry.compUsedOverride>d.shortfall)err='Отгул больше недоработки ('+hoursFmt(d.shortfall)+').';
+  return {err,entry,d};
  }
- function saveDayEditor(){const {err,entry}=readEditor();if(err){toast(err);return}const original=state.days[modalDate];state.days[modalDate]=entry;const check=dayInfo(modalDate);if(original)state.days[modalDate]=original;else delete state.days[modalDate];
-  if(entry.extraMinutes!=null&&entry.extraMinutes>check.worked){toast('Доп. часы превышают факт');return}if(entry.compUsedOverride!=null&&entry.compUsedOverride>check.shortfall){toast('Использовано отгулов больше недоработки');return}
-  entry.manualLock=true;state.days[modalDate]=entry;save();closeModal();renderDashboard();toast('День сохранён');
+ function refreshEditPreview(){
+  if(!modalDate)return;
+  const {err,d}=previewEditorResult();
+  const rest=d.effectivePlan===0&&!d.exempt;
+  $('edit-weekday-ot-row').hidden=rest;
+  $('edit-weekend-ot-row').hidden=!rest;
+  $('edit-overtime-weekend').textContent=hoursFmt(d.weekendOvertime);
+  $('edit-overtime-badge').textContent=hoursFmt(d.extra);
+  const s=$('edit-suggested-shift');
+  if(s){s.textContent=shiftNo(modalDate)+'-я смена · обед '+(d.entry?.breakOverride??breakForShift(modalDate))+' мин · норма '+hoursFmt(d.effectivePlan)+(rest?' · выходной / праздник':'');}
+  $('edit-preview').innerHTML=err?`<div style="color:#bb4750">${escapeHTML(err)}</div>`:
+    `<div><span>Норма / факт</span><b>${hoursFmt(d.effectivePlan)} / ${hoursFmt(d.worked)}</b></div>
+     <div><span>Основной баланс</span><b class="${d.change<0?'negative':d.change>0?'positive':'zero'}">${signedFmt(d.change)}</b></div>
+     <div><span>Сверхурочные · будни / выходные</span><b class="extra-text">${hoursFmt(d.weekdayOvertime)} / ${hoursFmt(d.weekendOvertime)}</b></div>
+     <div><span>Отгулы · начислено / использовано</span><b>${hoursFmt(d.compEarned)} / ${hoursFmt(d.compUsed)}</b></div>`;
+ }
+ function saveDayEditor(){
+  const {err,entry}=previewEditorResult();if(err){toast(err);return}
+  entry.manualLock=true;state.days[modalDate]=entry;
+  if(!save()){toast('Не удалось сохранить день');return}
+  closeModal();renderDashboard();toast('День сохранён');
  }
 function closeModal(){modalDate=null;$('modal-back').classList.remove('show');document.body.style.overflow=''}
 $('close-modal').onclick=closeModal;$('modal-back').addEventListener('click',e=>{if(e.target===$('modal-back'))closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modalDate)closeModal()});
@@ -355,8 +497,8 @@ function commitSettings(){const week=[];for(let i=0;i<7;i++){let n=parseHHMM($('
 $('save-settings').onclick=commitSettings;
 $('save-shifts').onclick=commitSettings;
 $('export-data').onclick=()=>{const payload={...state,exportedAt:new Date().toISOString(),app:'Мой табель'};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`moy-tabel-backup-${dateKey(new Date())}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);toast('Резервная копия скачана')};
-$('import-data').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.version!==1||!data.days||!data.settings||!data.geo||typeof data.days!=='object')throw Error('Неподходящий файл');if(!confirm('Заменить текущие данные содержимым резервной копии?'))return;state={version:1,days:data.days,calendarOverrides:{...clone(DEFAULT).calendarOverrides,...(data.calendarOverrides||{})},settings:{...clone(DEFAULT).settings,...data.settings},geo:{...clone(DEFAULT).geo,...data.geo}};save();stopGeo();renderSettings();renderGeo();renderDashboard();toast('Копия восстановлена')}catch(err){toast('Не удалось открыть копию: '+err.message)}finally{e.target.value=''}};
-$('erase-data').onclick=()=>{if(!confirm('Полностью удалить записи, настройки и координаты этого устройства?'))return;if(!confirm('Подтвердить удаление всех данных?'))return;stopGeo();state=clone(DEFAULT);save();renderSettings();renderGeo();renderDashboard();toast('Данные удалены')};
+$('import-data').onclick=()=>$('import-file').click();$('import-file').onchange=async e=>{const file=e.target.files?.[0];if(!file)return;try{const data=JSON.parse(await file.text());if(data.version!==1||!data.days||!data.settings||!data.geo||typeof data.days!=='object')throw Error('Неподходящий файл');if(!confirm('Заменить текущие данные содержимым резервной копии?'))return;state={version:1,days:data.days,extraWorks:Array.isArray(data.extraWorks)?data.extraWorks:[],calendarOverrides:{...clone(DEFAULT).calendarOverrides,...(data.calendarOverrides||{})},settings:{...clone(DEFAULT).settings,...data.settings},geo:{...clone(DEFAULT).geo,...data.geo}};save();stopGeo();renderSettings();renderGeo();renderDashboard();resetWorkForm();renderWorks();toast('Копия восстановлена')}catch(err){toast('Не удалось открыть копию: '+err.message)}finally{e.target.value=''}};
+$('erase-data').onclick=()=>{if(!confirm('Полностью удалить записи, настройки и координаты этого устройства?'))return;if(!confirm('Подтвердить удаление всех данных?'))return;stopGeo();state=clone(DEFAULT);save();renderSettings();renderGeo();renderDashboard();resetWorkForm();renderWorks();toast('Данные удалены')};
  // Фото календаря: OCR — дополнительный инструмент, обязательная проверка перед применением.
  let photoFile=null,photoObjectUrl=null,calendarDraft=[];
  $('calendar-image').onchange=e=>{photoFile=e.target.files?.[0]||null;if(photoObjectUrl)URL.revokeObjectURL(photoObjectUrl);photoObjectUrl=photoFile?URL.createObjectURL(photoFile):null;const im=$('calendar-photo-preview');im.style.display=photoObjectUrl?'block':'none';if(photoObjectUrl)im.src=photoObjectUrl;$('calendar-ocr-status').textContent=photoFile?'Фотография выбрана: '+photoFile.name:'Выбери фотографию';};
@@ -491,6 +633,57 @@ function stopGeo(){if(geoWatch!==null){try{navigator.geolocation.clearWatch(geoW
 $('geo-toggle').onclick=()=>{if(geoWatch!==null){stopGeo();toast('GPS-отслеживание остановлено');return}if(!window.isSecureContext||!navigator.geolocation){setGeoReadout('GPS недоступен в локальном файле / без HTTPS. Тестовые кнопки работают.','error');return}if(state.geo.lat==null){toast('Сначала сохрани геозону');return}
  geoInside=null;geoCandidate=null;try{geoWatch=navigator.geolocation.watchPosition(gpsFix,e=>{setGeoReadout('Ошибка геолокации: '+e.message,'error');if(e.code===1)stopGeo()},{enableHighAccuracy:true,maximumAge:3000,timeout:25000});renderGeo();setGeoReadout('Ожидаю определение местоположения. Для отметки нужны два стабильных измерения минимум через 10 секунд.')}catch(e){setGeoReadout('Не удалось запустить GPS: '+e.message,'error')}};
 window.addEventListener('beforeunload',()=>{if(geoWatch!==null)navigator.geolocation.clearWatch(geoWatch)});
+
+// v6.1 — «Доп. работы». Отдельный журнал, не влияет на табель часов.
+let editingWorkId=null;
+function resetWorkForm(){
+ editingWorkId=null;
+ $('work-date').value=dateKey(new Date());
+ $('work-name').value='';$('work-description').value='';
+ $('works-form-heading').textContent='Новая запись';
+ $('works-form-status').textContent='Запись в журнал';
+ $('work-save').textContent='+ Добавить запись';$('work-cancel').hidden=true;
+}
+function renderWorks(){
+ const records=Array.isArray(state.extraWorks)?state.extraWorks:[];
+ $('work-count').textContent=records.length+' '+(records.length%10===1&&records.length%100!==11?'запись':records.length%10>=2&&records.length%10<=4&&(records.length%100<12||records.length%100>14)?'записи':'записей');
+ const arr=records.slice().filter(r=>r&&typeof r.date==='string').sort((a,b)=>b.date.localeCompare(a.date)||(Number(b.createdAt)||0)-(Number(a.createdAt)||0));
+ $('work-list').innerHTML=arr.length?arr.map(r=>`<div class="work-entry">
+   <time datetime="${escapeHTML(r.date)}">${escapeHTML(fmtDate(r.date))}</time>
+   <div class="work-entry-top"><h3>${escapeHTML(r.title)}</h3><div class="work-actions"><button type="button" data-work-action="edit" data-work-id="${escapeHTML(r.id)}" aria-label="Изменить: ${escapeHTML(r.title)}">✎</button><button type="button" data-work-action="delete" data-work-id="${escapeHTML(r.id)}" aria-label="Удалить: ${escapeHTML(r.title)}">×</button></div></div>
+   ${r.description?`<p>${escapeHTML(r.description)}</p>`:''}
+ </div>`).join(''):'<div class="empty-state">Пока нет записей. Укажи дату, название и описание первой дополнительной работы.</div>';
+}
+$('works-form').addEventListener('submit',e=>{
+ e.preventDefault();
+ const date=$('work-date').value,title=$('work-name').value.trim(),description=$('work-description').value.trim();
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(dateFrom(date).getTime())){toast('Укажи корректную дату');return}
+ if(!title){toast('Укажи наименование работы');$('work-name').focus();return}
+ if(title.length>160||description.length>5000){toast('Слишком длинное название или описание');return}
+ const previous=state.extraWorks.slice();
+ if(editingWorkId){const index=state.extraWorks.findIndex(x=>x.id===editingWorkId);if(index>=0){state.extraWorks[index]={...state.extraWorks[index],date,title,description,updatedAt:Date.now()};}else{toast('Запись для изменения не найдена');return}}
+ else{state.extraWorks.push({id:'job-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,9),date,title,description,createdAt:Date.now()});}
+ if(!save()){state.extraWorks=previous;return}
+ const wasEditing=Boolean(editingWorkId);resetWorkForm();renderWorks();toast(wasEditing?'Работа обновлена':'Работа добавлена');
+});
+$('work-cancel').onclick=()=>resetWorkForm();
+$('work-list').addEventListener('click',e=>{
+ const btn=e.target.closest('button[data-work-action]');if(!btn)return;
+ const id=btn.dataset.workId,work=state.extraWorks.find(r=>r.id===id);if(!work)return;
+ if(btn.dataset.workAction==='edit'){
+  editingWorkId=id;$('work-date').value=work.date;$('work-name').value=work.title||'';$('work-description').value=work.description||'';
+  $('works-form-heading').textContent='Редактирование работы';$('works-form-status').textContent='Изменение записи';
+  $('work-save').textContent='Сохранить изменения';$('work-cancel').hidden=false;
+  $('works-editor-card').scrollIntoView({behavior:'smooth',block:'start'});$('work-name').focus({preventScroll:true});
+ }else if(btn.dataset.workAction==='delete'){
+  if(!confirm('Удалить дополнительную работу «'+work.title+'»?'))return;
+  const previous=state.extraWorks;state.extraWorks=previous.filter(r=>r.id!==id);
+  if(!save()){state.extraWorks=previous;return}
+  if(editingWorkId===id)resetWorkForm();renderWorks();toast('Запись удалена');
+ }
+});
+resetWorkForm();renderWorks();
+
 renderSettings();renderDashboard();renderGeo();try{const check='moy-tabel-storage-test';localStorage.setItem(check,'1');localStorage.removeItem(check)}catch(e){$('storage-status').textContent='⚠ Браузер не разрешает постоянное хранение: делай резервную копию JSON.'}
 setInterval(()=>{if($('view-dashboard').classList.contains('active') && Object.entries(state.days).some(([k,d])=>k===dateKey(new Date()) && d?.sessions?.some(s=>s.start&&!s.end)))renderDashboard()},60000);
 })();
