@@ -41,3 +41,4 @@ self.addEventListener('fetch', event => {
     event.respondWith((async () => (await caches.match(req,{cacheName:CACHE})) || fetch(req))());
   }
 });
+
